@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Hospital - Sistema Integrado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS base */
+        :root {
+            --fondo: #F8F9FA;
+            --tarjetas: #FFFFFF;
+            --texto: #2D3748;
+            --bordes: #E1E5E9;
+            --primario: #6A273A;
+            --secundario: #8A374A;
+            --acento: #8A374A;
+            --sombra: rgba(0, 0, 0, 0.08);
+            --texto-secundario: #718096;
+            --degradado-primario: linear-gradient(135deg, #6A273A 0%, #8A374A 100%);
+            --degradado-secundario: linear-gradient(135deg, #8A374A 0%, #A8475A 100%);
+            --degradado-success: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            --degradado-warning: linear-gradient(135deg, #FF9800 0%, #FFB74D 100%);
+            --degradado-danger: linear-gradient(135deg, #F44336 0%, #EF5350 100%);
+            --degradado-info: linear-gradient(135deg, #2196F3 0%, #42A5F5 100%);
+            --fuente-principal: 'Inter', system-ui, sans-serif;
+            --modo: 'claro';
+            
+            /* Variables de layout */
+            --sidebar-ancho: 260px;
+            --sidebar-ancho-mini: 70px;
+            --header-altura: 60px;
+            --header-altura-mobile: 50px; /* Reducido a 50px para móvil */
+            --border-radius: 8px;
+            --transicion: all 0.3s ease;
+        }
+        
+        /* Modo oscuro general */
+        body.modo-oscuro {
+            --fondo: #121212;
+            --tarjetas: #1E1E1E;
+            --texto: #E0E0E0;
+            --bordes: #333333;
+            --texto-secundario: #A0A0A0;
+            --sombra: rgba(0, 0, 0, 0.3);
+            --modo: 'oscuro';
+        }
+        
+        /* Tema Hospital (Original) con modo oscuro */
+        .tema-hospital {
+            --primario: #6A273A;
+            --secundario: #8A374A;
+            --acento: #8A374A;
+            --degradado-primario: linear-gradient(135deg, #6A273A 0%, #8A374A 100%);
+            --degradado-secundario: linear-gradient(135deg, #8A374A 0%, #A8475A 100%);
+        }
+        
+        body.modo-oscuro .tema-hospital {
+            --primario: #A8475A;
+            --secundario: #8A374A;
+            --degradado-primario: linear-gradient(135deg, #8A374A 0%, #6A273A 100%);
+            --degradado-secundario: linear-gradient(135deg, #A8475A 0%, #8A374A 100%);
+        }
+        
+        /* Tema Azul Profesional con modo oscuro */
+        .tema-azul {
+            --primario: #2C3E50;
+            --secundario: #3498DB;
+            --acento: #2980B9;
+            --degradado-primario: linear-gradient(135deg, #2C3E50 0%, #3498DB 100%);
+            --degradado-secundario: linear-gradient(135deg, #3498DB 0%, #2980B9 100%);
+        }
+        
+        body.modo-oscuro .tema-azul {
+            --primario: #3498DB;
+            --secundario: #2C3E50;
+            --degradado-primario: linear-gradient(135deg, #3498DB 0%, #2C3E50 100%);
+            --degradado-secundario: linear-gradient(135deg, #2980B9 0%, #3498DB 100%);
+        }
+        
+        /* Tema Verde Salud con modo oscuro */
+        .tema-verde {
+            --primario: #1B5E20;
+            --secundario: #4CAF50;
+            --acento: #388E3C;
+            --degradado-primario: linear-gradient(135deg, #1B5E20 0%, #4CAF50 100%);
+            --degradado-secundario: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+        }
+        
+        body.modo-oscuro .tema-verde {
+            --primario: #4CAF50;
+            --secundario: #1B5E20;
+            --degradado-primario: linear-gradient(135deg, #4CAF50 0%, #1B5E20 100%);
+            --degradado-secundario: linear-gradient(135deg, #66BB6A 0%, #4CAF50 100%);
+        }
+        
+        /* Tema Azul Médico con modo oscuro */
+        .tema-azul-medico {
+            --primario: #1565C0;
+            --secundario: #42A5F5;
+            --acento: #1976D2;
+            --degradado-primario: linear-gradient(135deg, #1565C0 0%, #42A5F5 100%);
+            --degradado-secundario: linear-gradient(135deg, #42A5F5 0%, #64B5F6 100%);
+        }
+        
+        body.modo-oscuro .tema-azul-medico {
+            --primario: #42A5F5;
+            --secundario: #1565C0;
+            --degradado-primario: linear-gradient(135deg, #42A5F5 0%, #1565C0 100%);
+            --degradado-secundario: linear-gradient(135deg, #64B5F6 0%, #42A5F5 100%);
+        }
+        
+        /* Tema Gris Profesional con modo oscuro */
+        .tema-gris {
+            --primario: #616161;
+            --secundario: #9E9E9E;
+            --acento: #757575;
+            --degradado-primario: linear-gradient(135deg, #616161 0%, #9E9E9E 100%);
+            --degradado-secundario: linear-gradient(135deg, #9E9E9E 0%, #BDBDBD 100%);
+        }
+        
+        body.modo-oscuro .tema-gris {
+            --primario: #9E9E9E;
+            --secundario: #616161;
+            --degradado-primario: linear-gradient(135deg, #9E9E9E 0%, #616161 100%);
+            --degradado-secundario: linear-gradient(135deg, #BDBDBD 0%, #9E9E9E 100%);
+        }
+        
+        /* Tema Púrpura Hospitalario con modo oscuro */
+        .tema-purpura {
+            --primario: #7B1FA2;
+            --secundario: #BA68C8;
+            --acento: #9C27B0;
+            --degradado-primario: linear-gradient(135deg, #7B1FA2 0%, #BA68C8 100%);
+            --degradado-secundario: linear-gradient(135deg, #BA68C8 0%, #CE93D8 100%);
+        }
+        
+        body.modo-oscuro .tema-purpura {
+            --primario: #BA68C8;
+            --secundario: #7B1FA2;
+            --degradado-primario: linear-gradient(135deg, #BA68C8 0%, #7B1FA2 100%);
+            --degradado-secundario: linear-gradient(135deg, #CE93D8 0%, #BA68C8 100%);
+        }
+        
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.6;
+            font-family: var(--fuente-principal);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Diseño de layout con menú lateral */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Menú lateral fijo - Estilo mejorado */
+        .sidebar {
+            width: var(--sidebar-ancho);
+            background: var(--degradado-primario);
+            color: white;
+            padding: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 1000; /* Aumentado para que esté sobre el header */
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: width 0.3s ease, transform 0.3s ease;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+        }
+        
+        .sidebar.mini {
+            width: var(--sidebar-ancho-mini);
+        }
+        
+        .sidebar.mini .logo-text,
+        .sidebar.mini .nav-text {
+            display: none;
+        }
+        
+        .sidebar.mini .logo {
+            justify-content: center;
+            padding: 0;
+        }
+        
+        .sidebar.mini .logo-icon {
+            margin-right: 0;
+        }
+        
+        .sidebar.mini .nav-link {
+            justify-content: center;
+            padding: 0.9rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0 1rem;
+            margin-bottom: 1.5rem;
+            height: var(--header-altura);
+            min-height: var(--header-altura);
+        }
+        
+        .logo-icon {
+            background-color: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            backdrop-filter: blur(5px);
+            flex-shrink: 0;
+        }
+        
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        
+        .nav-menu {
+            flex-grow: 1;
+            list-style: none;
+            padding: 0;
+        }
+        
+        .nav-item {
+            margin-bottom: 0.25rem;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-left: 3px solid white;
+        }
+        
+        .nav-link.active::before {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 8px solid var(--tarjetas);
+        }
+        
+        .sidebar.mini .nav-link.active::before {
+            display: none;
+        }
+        
+        .nav-icon {
+            font-size: 1rem;
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        
+        .nav-text {
+            white-space: nowrap;
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+        
+        .sidebar-footer {
+            padding: 0.8rem 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .sidebar-footer .user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--degradado-secundario);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-footer .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar-footer .user-name {
+            font-weight: 600;
+            color: white;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+        
+        .sidebar-footer .user-role {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.7);
+            white-space: nowrap;
+        }
+        
+        .sidebar.mini .sidebar-footer .user-details {
+            display: none;
+        }
+        
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 1rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .sidebar-toggle:hover {
+            opacity: 1;
+        }
+        
+        /* Contenido principal */
+        .main-content {
+            flex-grow: 1;
+            margin-left: var(--sidebar-ancho);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.3s ease;
+        }
+        
+        .sidebar.mini + .main-content {
+            margin-left: var(--sidebar-ancho-mini);
+        }
+        
+        /* Barra superior CON SELECTOR DE TEMAS Y MODO OSCURO */
+        .topbar {
+            background-color: var(--tarjetas);
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px var(--sombra);
+            position: sticky;
+            top: 0;
+            z-index: 900; /* Reducido para que esté debajo del sidebar */
+            height: var(--header-altura);
+            min-height: var(--header-altura);
+        }
+        
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            height: 100%;
+            flex: 1;
+            min-width: 0; /* Para que el texto con ellipsis funcione */
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primario);
+            font-size: 1.3rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .mobile-menu-btn:hover {
+            background-color: var(--fondo);
+        }
+        
+        .page-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primario);
+            font-family: 'Montserrat', sans-serif;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            height: 100%;
+            flex-shrink: 0;
+        }
+        
+        /* Selector de temas - Solo para desktop */
+        .theme-selector-container {
+            position: relative;
+        }
+        
+        .theme-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: var(--fondo);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--bordes);
+            height: 36px;
+        }
+        
+        .theme-selector:hover {
+            background-color: rgba(106, 39, 58, 0.05);
+            border-color: var(--primario);
+        }
+        
+        .theme-icon {
+            font-size: 0.9rem;
+            color: var(--primario);
+        }
+        
+        .theme-text {
+            font-weight: 500;
+            color: var(--texto);
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+        
+        .theme-options {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--tarjetas);
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            display: none;
+            flex-direction: column;
+            min-width: 180px;
+            z-index: 1000;
+            overflow: hidden;
+            border: 1px solid var(--bordes);
+            margin-top: 0.3rem;
+        }
+        
+        .theme-option {
+            padding: 0.6rem 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--texto);
+            text-decoration: none;
+            border-bottom: 1px solid var(--bordes);
+            transition: background-color 0.2s;
+            font-size: 0.85rem;
+        }
+        
+        .theme-option:hover {
+            background-color: var(--fondo);
+        }
+        
+        .theme-option.active {
+            background-color: rgba(106, 39, 58, 0.1);
+        }
+        
+        .theme-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+        
+        .theme-name {
+            font-weight: 500;
+            flex-grow: 1;
+            font-size: 0.85rem;
+        }
+        
+        .current-theme-indicator {
+            color: var(--primario);
+            font-size: 0.8rem;
+        }
+        
+        /* Interruptor de modo claro/oscuro - Solo para desktop */
+        .mode-toggle-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .mode-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: var(--fondo);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--bordes);
+            height: 36px;
+        }
+        
+        .mode-toggle:hover {
+            background-color: rgba(106, 39, 58, 0.05);
+            border-color: var(--primario);
+        }
+        
+        .mode-icon {
+            font-size: 0.9rem;
+            color: var(--primario);
+        }
+        
+        .mode-text {
+            font-weight: 500;
+            color: var(--texto);
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+        
+        /* Información de usuario en header */
+        .user-info-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .user-info-header:hover {
+            background-color: var(--fondo);
+        }
+        
+        .user-avatar-header {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--degradado-secundario);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        
+        .user-details-header {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .user-name-header {
+            font-weight: 600;
+            color: var(--primario);
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        
+        .user-role-header {
+            font-size: 0.7rem;
+            color: var(--texto-secundario);
+            white-space: nowrap;
+        }
+        
+        /* Botón de salir */
+        .logout-btn-header {
+            background: none;
+            border: none;
+            color: var(--texto);
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            flex-shrink: 0;
+        }
+        
+        .logout-btn-header:hover {
+            background-color: var(--fondo);
+            color: var(--primario);
+        }
+        
+        /* Campo de búsqueda - Solo para desktop */
+        .search-container {
+            position: relative;
+        }
+        
+        .search-input {
+            padding: 0.5rem 0.8rem 0.5rem 2.2rem;
+            border-radius: 6px;
+            border: 1px solid var(--bordes);
+            background-color: var(--fondo);
+            color: var(--texto);
+            font-size: 0.85rem;
+            width: 200px;
+            transition: all 0.3s;
+            height: 36px;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primario);
+            box-shadow: 0 0 0 2px rgba(106, 39, 58, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--texto);
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+        
+        /* Contenido del dashboard */
+        .dashboard-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        /* Secciones del contenido - SPA */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Tarjetas de métricas - Compactas */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .metric-card {
+            background-color: var(--tarjetas);
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: 0 3px 15px var(--sombra);
+            border: 1px solid var(--bordes);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+        
+        .metric-title {
+            font-weight: 600;
+            color: var(--texto);
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        
+        .metric-icon-container {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--degradado-primario);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primario);
+            margin-bottom: 0.3rem;
+            line-height: 1;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .metric-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            margin-top: auto;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--bordes);
+        }
+        
+        .trend-up {
+            color: #4CAF50;
+        }
+        
+        .trend-down {
+            color: #F44336;
+        }
+        
+        /* Formulario de paciente - Optimizado con 4 columnas */
+        .form-card {
+            background-color: var(--tarjetas);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 15px var(--sombra);
+            border: 1px solid var(--bordes);
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--border-radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transicion);
+            font-family: var(--fuente-principal);
+            font-size: 0.85rem;
+            height: 36px;
+        }
+        
+        .btn-primary {
+            background: var(--degradado-primario);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+        
+        .btn-secondary {
+            background-color: var(--fondo);
+            color: var(--texto);
+            border: 1px solid var(--bordes);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--bordes);
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--bordes);
+            color: var(--primario);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Grid de formulario - 4 columnas en desktop */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: var(--texto);
+        }
+        
+        .form-group label .required {
+            color: #F44336;
+        }
+        
+        .form-control {
+            padding: 0.6rem 0.8rem;
+            border: 1px solid var(--bordes);
+            border-radius: 6px;
+            background-color: var(--tarjetas);
+            color: var(--texto);
+            font-size: 0.85rem;
+            transition: var(--transicion);
+            font-family: var(--fuente-principal);
+            height: 36px;
+            width: 100%;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primario);
+            box-shadow: 0 0 0 2px rgba(106, 39, 58, 0.1);
+        }
+        
+        .form-control::placeholder {
+            color: var(--texto-secundario);
+            font-size: 0.85rem;
+        }
+        
+        /* Tamaños de campos optimizados para 4 columnas */
+        .tiny-field {
+            grid-column: span 1;
+        }
+        
+        .small-field {
+            grid-column: span 2;
+        }
+        
+        .medium-field {
+            grid-column: span 3;
+        }
+        
+        .large-field {
+            grid-column: span 4;
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+            height: auto;
+        }
+        
+        select.form-control {
+            padding-right: 2rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23718096' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.8rem center;
+            background-size: 12px;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        
+        /* Tablas */
+        .table-card {
+            background-color: var(--tarjetas);
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: 0 3px 15px var(--sombra);
+            border: 1px solid var(--bordes);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .table-title {
+            font-weight: 600;
+            color: var(--primario);
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.85rem;
+        }
+        
+        th {
+            text-align: left;
+            padding: 0.8rem;
+            font-weight: 600;
+            color: var(--primario);
+            border-bottom: 2px solid var(--bordes);
+            font-family: 'Montserrat', sans-serif;
+            background-color: rgba(0, 0, 0, 0.02);
+            font-size: 0.85rem;
+        }
+        
+        body.modo-oscuro th {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        td {
+            padding: 0.8rem;
+            border-bottom: 1px solid var(--bordes);
+            transition: background-color 0.2s;
+            font-size: 0.85rem;
+        }
+        
+        tr:hover td {
+            background-color: var(--fondo);
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-critical {
+            background: var(--degradado-danger);
+            color: white;
+        }
+        
+        .status-stable {
+            background: var(--degradado-success);
+            color: white;
+        }
+        
+        .status-observation {
+            background: var(--degradado-warning);
+            color: white;
+        }
+        
+        /* Gráficos de ejemplo */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-card {
+            background-color: var(--tarjetas);
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: 0 3px 15px var(--sombra);
+            border: 1px solid var(--bordes);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .chart-title {
+            font-weight: 600;
+            color: var(--primario);
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .chart-container {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-placeholder {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--texto);
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+        
+        .chart-bar {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 150px;
+            width: 100%;
+            padding: 0 0.5rem;
+        }
+        
+        .bar {
+            width: 24px;
+            background: var(--degradado-primario);
+            border-radius: 3px 3px 0 0;
+            transition: height 0.3s ease;
+        }
+        
+        .bar-label {
+            text-align: center;
+            margin-top: 0.4rem;
+            font-size: 0.75rem;
+            color: var(--texto);
+            opacity: 0.7;
+        }
+        
+        /* Indicador de tema actual */
+        .theme-indicator {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background-color: var(--primario);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            font-weight: 500;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            z-index: 99;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1rem;
+            color: var(--texto);
+            border-top: 1px solid var(--bordes);
+            font-size: 0.8rem;
+            opacity: 0.7;
+            background-color: var(--tarjetas);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .form-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .large-field {
+                grid-column: span 3;
+            }
+            
+            .medium-field {
+                grid-column: span 2;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 220px;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+                /* Cuando el sidebar está activo en móvil, se pone sobre el contenido */
+                box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            .sidebar.mini {
+                transform: translateX(-100%);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                transition: margin-left 0.3s ease;
+            }
+            
+            /* Cuando el sidebar está activo, movemos el contenido principal */
+            .sidebar.active + .main-content {
+                margin-left: 0;
+                transform: translateX(220px);
+                overflow: hidden;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .search-input {
+                width: 180px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            /* Header delgado de 50px en móvil */
+            .topbar {
+                height: var(--header-altura-mobile); /* 50px */
+                min-height: var(--header-altura-mobile);
+                padding: 0.5rem 0.8rem;
+                flex-wrap: nowrap;
+                z-index: 800; /* Reducido aún más para móvil */
+            }
+            
+            .topbar-left {
+                flex: 1;
+                min-width: 0;
+                gap: 0.5rem;
+            }
+            
+            .topbar-right {
+                flex-shrink: 0;
+                gap: 0.3rem;
+            }
+            
+            /* Ocultar elementos no esenciales en móvil */
+            .theme-selector-container,
+            .mode-toggle-container,
+            .search-container {
+                display: none !important;
+            }
+            
+            /* Asegurar que el título esté pegado a la izquierda */
+            .page-title {
+                font-size: 0.9rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: 150px;
+                flex: 1;
+                min-width: 0;
+            }
+            
+            /* Asegurar que usuario y botón de salir estén en el header */
+            .user-info-header {
+                padding: 0.1rem;
+                margin-left: auto;
+            }
+            
+            .user-details-header {
+                display: none; /* Ocultar detalles en móvil, solo mostrar avatar */
+            }
+            
+            /* Sidebar más delgado en móvil */
+            .sidebar {
+                width: 180px;
+            }
+            
+            /* Ajustar el desplazamiento del contenido cuando el sidebar está activo */
+            .sidebar.active + .main-content {
+                transform: translateX(180px);
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+                width: 32px;
+                height: 32px;
+                font-size: 1.1rem;
+                z-index: 950; /* Para que esté sobre el sidebar */
+            }
+            
+            .dashboard-content {
+                padding: 1rem;
+                padding-top: calc(var(--header-altura-mobile) + 0.8rem); /* Espacio para header fijo */
+            }
+            
+            .metrics-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 0.8rem;
+            }
+            
+            .metric-card {
+                padding: 1rem;
+            }
+            
+            .metric-value {
+                font-size: 1.6rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .large-field {
+                grid-column: span 2;
+            }
+            
+            .medium-field {
+                grid-column: span 2;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            
+            /* Ajustar tamaño de elementos en header móvil */
+            .user-avatar-header {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8rem;
+            }
+            
+            .logout-btn-header {
+                width: 32px;
+                height: 32px;
+                font-size: 0.9rem;
+            }
+            
+            /* Cuando el sidebar está activo, deshabilitar el scroll del body */
+            body.sidebar-active {
+                overflow: hidden;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            /* Ajustes adicionales para móvil pequeño */
+            .topbar {
+                padding: 0.4rem 0.6rem;
+            }
+            
+            .page-title {
+                font-size: 0.85rem;
+                max-width: 120px;
+            }
+            
+            .dashboard-content {
+                padding: 0.8rem;
+                padding-top: calc(var(--header-altura-mobile) + 0.6rem);
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .large-field, .medium-field, .small-field, .tiny-field {
+                grid-column: span 1;
+            }
+            
+            .form-card {
+                padding: 1rem;
+            }
+            
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+            
+            .chart-bar {
+                padding: 0 0.2rem;
+            }
+            
+            .bar {
+                width: 18px;
+            }
+            
+            /* Reducir aún más los elementos del header */
+            .mobile-menu-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 1rem;
+            }
+            
+            .user-avatar-header {
+                width: 26px;
+                height: 26px;
+                font-size: 0.75rem;
+            }
+            
+            .logout-btn-header {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            /* Header aún más compacto en móvil muy pequeño */
+            .topbar {
+                padding: 0.3rem 0.5rem;
+            }
+            
+            .page-title {
+                font-size: 0.8rem;
+                max-width: 100px;
+            }
+            
+            /* Sidebar muy delgado en móvil muy pequeño */
+            .sidebar {
+                width: 140px;
+            }
+            
+            /* Ajustar el desplazamiento del contenido cuando el sidebar está activo */
+            .sidebar.active + .main-content {
+                transform: translateX(140px);
+            }
+            
+            .nav-link {
+                padding: 0.7rem 0.8rem;
+            }
+        }
+        
+        /* Estilos adicionales para asegurar que el header mantenga su posición */
+        .topbar.sticky {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 900;
+        }
+        
+        /* Opción de cerrar sesión en el sidebar */
+        .logout-sidebar {
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logout-sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .logout-sidebar .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        /* Overlay para móvil cuando el sidebar está activo */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        
+        @media (max-width: 1024px) {
+            .sidebar-overlay.active {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="tema-hospital">
+    <div class="app-container">
+        <!-- Overlay para móvil -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        
+        <!-- Menú lateral fijo -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="../img/logo.png" alt="Hospital Excel" class="logo-img" id="logoImg">
+                </div>
+                <div class="logo-text">Policlínica Oruro</div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-home nav-icon"></i>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#pacientes" class="nav-link" data-section="pacientes">
+                        <i class="fas fa-user-injured nav-icon"></i>
+                        <span class="nav-text">Pacientes</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#citas" class="nav-link" data-section="citas">
+                        <i class="fas fa-calendar-check nav-icon"></i>
+                        <span class="nav-text">Citas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#personal" class="nav-link" data-section="personal">
+                        <i class="fas fa-user-md nav-icon"></i>
+                        <span class="nav-text">Médicos</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#inventario" class="nav-link" data-section="inventario">
+                        <i class="fas fa-pills nav-icon"></i>
+                        <span class="nav-text">Farmacia</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reportes" class="nav-link" data-section="reportes">
+                        <i class="fas fa-chart-line nav-icon"></i>
+                        <span class="nav-text">Reportes</span>
+                    </a>
+                </li>
+                <!-- Opción de Configuración para móvil -->
+                <li class="nav-item configuracion-mobile">
+                    <a href="#configuracion" class="nav-link" data-section="configuracion">
+                        <i class="fas fa-cog nav-icon"></i>
+                        <span class="nav-text">Configuración</span>
+                    </a>
+                </li>
+                <!-- Opción de Cerrar Sesión en el sidebar -->
+                <li class="nav-item logout-sidebar">
+                    <a href="#logout-sidebar" class="nav-link" id="sidebarLogout">
+                        <i class="fas fa-sign-out-alt nav-icon"></i>
+                        <span class="nav-text">Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="user-avatar">DR</div>
+                <div class="user-details">
+                    <div class="user-name">Dr. Rodríguez</div>
+                    <div class="user-role">Cardiólogo</div>
+                </div>
+            </div>
+            
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </aside>
+        
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <!-- Barra superior CON SELECTOR DE TEMAS Y MODO OSCURO -->
+            <header class="topbar sticky">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                </div>
+                
+                <div class="topbar-right">
+                    <!-- Campo de búsqueda - Solo en desktop -->
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Buscar...">
+                    </div>
+                    
+                    <!-- Interruptor de modo claro/oscuro - Solo en desktop -->
+                    <div class="mode-toggle-container">
+                        <div class="mode-toggle" id="modeToggle">
+                            <i class="fas fa-sun mode-icon"></i>
+                            <span class="mode-text">Claro</span>
+                        </div>
+                    </div>
+                    
+                    <!-- SELECTOR DE TEMAS VISIBLE - Solo en desktop -->
+                    <div class="theme-selector-container">
+                        <div class="theme-selector" id="themeSelector">
+                            <i class="fas fa-palette theme-icon"></i>
+                            <span class="theme-text">Tema</span>
+                            <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+                            <div class="theme-options" id="themeOptions">
+                                <a href="#" class="theme-option active" data-theme="tema-hospital">
+                                    <div class="theme-color" style="background-color: #6A273A;"></div>
+                                    <span class="theme-name">Hospital</span>
+                                    <i class="fas fa-check current-theme-indicator"></i>
+                                </a>
+                                <a href="#" class="theme-option" data-theme="tema-azul">
+                                    <div class="theme-color" style="background-color: #2C3E50;"></div>
+                                    <span class="theme-name">Azul Profesional</span>
+                                </a>
+                                <a href="#" class="theme-option" data-theme="tema-verde">
+                                    <div class="theme-color" style="background-color: #1B5E20;"></div>
+                                    <span class="theme-name">Verde Salud</span>
+                                </a>
+                                <a href="#" class="theme-option" data-theme="tema-azul-medico">
+                                    <div class="theme-color" style="background-color: #1565C0;"></div>
+                                    <span class="theme-name">Azul Médico</span>
+                                </a>
+                                <a href="#" class="theme-option" data-theme="tema-gris">
+                                    <div class="theme-color" style="background-color: #616161;"></div>
+                                    <span class="theme-name">Gris Profesional</span>
+                                </a>
+                                <a href="#" class="theme-option" data-theme="tema-purpura">
+                                    <div class="theme-color" style="background-color: #7B1FA2;"></div>
+                                    <span class="theme-name">Púrpura</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Información de usuario - Siempre visible -->
+                    <div class="user-info-header" id="userInfoHeader">
+                        <div class="user-avatar-header">DR</div>
+                        <div class="user-details-header">
+                            <div class="user-name-header">Dr. Rodríguez</div>
+                            <div class="user-role-header">Cardiólogo</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Botón de salir - Siempre visible -->
+                    <button class="logout-btn-header" id="logoutBtn" title="Cerrar sesión">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Contenido del dashboard - Sistema SPA -->
+            <div class="dashboard-content">
+                <!-- SECCIÓN DASHBOARD -->
+                <section id="dashboard" class="content-section active">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title">PACIENTES ACTIVOS</div>
+                                <div class="metric-icon-container">
+                                    <i class="fas fa-user-injured"></i>
+                                </div>
+                            </div>
+                            <div class="metric-value">342</div>
+                            <div class="metric-trend trend-up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>12% desde ayer</span>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title">CAMAS DISPONIBLES</div>
+                                <div class="metric-icon-container">
+                                    <i class="fas fa-bed"></i>
+                                </div>
+                            </div>
+                            <div class="metric-value">48</div>
+                            <div class="metric-trend trend-down">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>5% desde ayer</span>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title">EMERGENCIAS (24H)</div>
+                                <div class="metric-icon-container">
+                                    <i class="fas fa-ambulance"></i>
+                                </div>
+                            </div>
+                            <div class="metric-value">67</div>
+                            <div class="metric-trend trend-up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>8% desde ayer</span>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title">TIEMPO ESPERA</div>
+                                <div class="metric-icon-container">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                            <div class="metric-value">24 min</div>
+                            <div class="metric-trend trend-down">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+3 min desde ayer</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Gráficos -->
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-title">OCUPACIÓN DE CAMAS</div>
+                                <div style="color: var(--texto); opacity: 0.7; font-size: 0.8rem;">Últimos 7 días</div>
+                            </div>
+                            <div class="chart-container">
+                                <div class="chart-bar">
+                                    <div>
+                                        <div class="bar" style="height: 80%;"></div>
+                                        <div class="bar-label">Lun</div>
+                                    </div>
+                                    <div>
+                                        <div class="bar" style="height: 85%;"></div>
+                                        <div class="bar-label">Mar</div>
+                                    </div>
+                                    <div>
+                                        <div class="bar" style="height: 78%;"></div>
+                                        <div class="bar-label">Mié</div>
+                                    </div>
+                                    <div>
+                                        <div class="bar" style="height: 92%;"></div>
+                                        <div class="bar-label">Jue</div>
+                                    </div>
+                                    <div>
+                                        <div class="bar" style="height: 88%;"></div>
+                                        <div class="bar-label">Vie</div>
+                                    </div>
+                                    <div>
+                                        <div class="bar" style="height: 95%;"></div>
+                                        <div class="bar-label">Sáb</div>
+                                    </div>
+                                    <div>
+                                        <div class="bar" style="height: 82%;"></div>
+                                        <div class="bar-label">Dom</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-title">PACIENTES POR ESPECIALIDAD</div>
+                                <div style="color: var(--texto); opacity: 0.7; font-size: 0.8rem;">Distribución actual</div>
+                            </div>
+                            <div class="chart-container">
+                                <div class="chart-placeholder">
+                                    <i class="fas fa-chart-pie" style="font-size: 2.5rem; margin-bottom: 0.8rem; color: var(--primario);"></i>
+                                    <p>Gráfico de distribución por especialidades</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tabla de pacientes críticos -->
+                    <div class="table-card">
+                        <div class="table-header">
+                            <div class="table-title">PACIENTES EN ESTADO CRÍTICO</div>
+                            <button class="btn btn-primary" id="nuevoReporte">
+                                <i class="fas fa-plus"></i> Nuevo Reporte
+                            </button>
+                        </div>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Paciente</th>
+                                    <th>Edad</th>
+                                    <th>Médico</th>
+                                    <th>Ubicación</th>
+                                    <th>Estado</th>
+                                    <th>Tiempo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight: 600;">María González</td>
+                                    <td>68</td>
+                                    <td>Dr. Rodríguez</td>
+                                    <td>UCI-104</td>
+                                    <td><span class="status-badge status-critical">Crítico</span></td>
+                                    <td>3 días</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Carlos Méndez</td>
+                                    <td>54</td>
+                                    <td>Dra. Fernández</td>
+                                    <td>UCI-108</td>
+                                    <td><span class="status-badge status-critical">Crítico</span></td>
+                                    <td>1 día</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Ana López</td>
+                                    <td>72</td>
+                                    <td>Dr. Sánchez</td>
+                                    <td>UCI-112</td>
+                                    <td><span class="status-badge status-stable">Estable</span></td>
+                                    <td>5 días</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Javier Ruiz</td>
+                                    <td>45</td>
+                                    <td>Dra. Martínez</td>
+                                    <td>UCI-105</td>
+                                    <td><span class="status-badge status-critical">Crítico</span></td>
+                                    <td>2 días</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Laura Díaz</td>
+                                    <td>61</td>
+                                    <td>Dr. Pérez</td>
+                                    <td>UCI-110</td>
+                                    <td><span class="status-badge status-observation">Observación</span></td>
+                                    <td>4 días</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- SECCIÓN PACIENTES CON FORMULARIO MEJORADO -->
+                <section id="pacientes" class="content-section">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <h1 class="section-title">Gestión de Pacientes</h1>
+                            <div class="form-actions">
+                                <button class="btn btn-secondary" id="cancelForm">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </button>
+                                <button class="btn btn-primary" id="savePatient">
+                                    <i class="fas fa-save"></i> Guardar Paciente
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h2 class="section-title">Información Personal</h2>
+                            <div class="form-grid">
+                                <!-- Campos muy pequeños (4 por fila en desktop) -->
+                                <div class="form-group tiny-field">
+                                    <label>Género <span class="required">*</span></label>
+                                    <select class="form-control" required>
+                                        <option value="">Seleccionar</option>
+                                        <option value="M">Masculino</option>
+                                        <option value="F">Femenino</option>
+                                        <option value="O">Otro</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group tiny-field">
+                                    <label>Edad <span class="required">*</span></label>
+                                    <input type="number" class="form-control" placeholder="Ej: 35" min="0" max="120" required>
+                                </div>
+
+                                <div class="form-group tiny-field">
+                                    <label>Tipo de Sangre</label>
+                                    <select class="form-control">
+                                        <option value="">Seleccionar</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB">AB-</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group tiny-field">
+                                    <label>Identificación <span class="required">*</span></label>
+                                    <input type="text" class="form-control" placeholder="ID o Pasaporte" required>
+                                </div>
+
+                                <!-- Campos pequeños (2 por fila en desktop) -->
+                                <div class="form-group small-field">
+                                    <label>Nombre <span class="required">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Nombre del paciente" required>
+                                </div>
+
+                                <div class="form-group small-field">
+                                    <label>Apellidos <span class="required">*</span></label>
+                                    <input type="text" class="form-control" placeholder="Apellidos del paciente" required>
+                                </div>
+
+                                <!-- Campos muy pequeños adicionales -->
+                                <div class="form-group tiny-field">
+                                    <label>Teléfono <span class="required">*</span></label>
+                                    <input type="tel" class="form-control" placeholder="555-123-4567" required>
+                                </div>
+
+                                <div class="form-group tiny-field">
+                                    <label>Fecha Nacimiento</label>
+                                    <input type="date" class="form-control">
+                                </div>
+
+                                <div class="form-group tiny-field">
+                                    <label>Altura (cm)</label>
+                                    <input type="number" class="form-control" placeholder="Ej: 175">
+                                </div>
+
+                                <div class="form-group tiny-field">
+                                    <label>Peso (kg)</label>
+                                    <input type="number" class="form-control" placeholder="Ej: 70" step="0.1">
+                                </div>
+
+                                <!-- Campos pequeños -->
+                                <div class="form-group small-field">
+                                    <label>Email</label>
+                                    <input type="email" class="form-control" placeholder="correo@ejemplo.com">
+                                </div>
+
+                                <div class="form-group small-field">
+                                    <label>Contacto Emergencia</label>
+                                    <input type="text" class="form-control" placeholder="Nombre del contacto">
+                                </div>
+
+                                <!-- Campos grandes (1 por fila) -->
+                                <div class="form-group large-field">
+                                    <label>Dirección Completa</label>
+                                    <input type="text" class="form-control" placeholder="Calle, número, ciudad, código postal">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h2 class="section-title">Información Médica</h2>
+                            <div class="form-grid">
+                                <div class="form-group small-field">
+                                    <label>Médico Asignado <span class="required">*</span></label>
+                                    <select class="form-control" required>
+                                        <option value="">Seleccionar médico</option>
+                                        <option value="1">Dr. Carlos Ramírez</option>
+                                        <option value="2">Dra. Ana López</option>
+                                        <option value="3">Dr. Luis Fernández</option>
+                                        <option value="4">Dra. Sofía Castro</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group small-field">
+                                    <label>Departamento <span class="required">*</span></label>
+                                    <select class="form-control" required>
+                                        <option value="">Seleccionar departamento</option>
+                                        <option value="cardio">Cardiología</option>
+                                        <option value="neuro">Neurología</option>
+                                        <option value="trauma">Traumatología</option>
+                                        <option value="pedia">Pediatría</option>
+                                        <option value="onco">Oncología</option>
+                                    </select>
+                                </div>
+
+                                <!-- Campos grandes -->
+                                <div class="form-group large-field">
+                                    <label>Alergias Conocidas</label>
+                                    <input type="text" class="form-control" placeholder="Lista de alergias separadas por coma">
+                                </div>
+
+                                <div class="form-group large-field">
+                                    <label>Medicamentos Actuales</label>
+                                    <textarea class="form-control" rows="3" placeholder="Lista de medicamentos, dosis y frecuencia"></textarea>
+                                </div>
+
+                                <div class="form-group large-field">
+                                    <label>Historial Médico</label>
+                                    <textarea class="form-control" rows="4" placeholder="Antecedentes médicos, cirugías previas, condiciones crónicas"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- OTRAS SECCIONES (PLACEHOLDER) -->
+                <section id="citas" class="content-section">
+                    <div class="form-card">
+                        <h1 class="section-title">Citas Médicas</h1>
+                        <p>Contenido de la sección de citas médicas.</p>
+                    </div>
+                </section>
+
+                <section id="personal" class="content-section">
+                    <div class="form-card">
+                        <h1 class="section-title">Personal Médico</h1>
+                        <p>Contenido de la sección de personal médico.</p>
+                    </div>
+                </section>
+
+                <section id="inventario" class="content-section">
+                    <div class="form-card">
+                        <h1 class="section-title">Farmacia e Inventario</h1>
+                        <p>Contenido de la sección de inventario.</p>
+                    </div>
+                </section>
+
+                <section id="reportes" class="content-section">
+                    <div class="form-card">
+                        <h1 class="section-title">Reportes</h1>
+                        <p>Contenido de la sección de reportes.</p>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN CONFIGURACIÓN -->
+                <section id="configuracion" class="content-section">
+                    <div class="form-card">
+                        <h1 class="section-title">Configuración</h1>
+                        <p>Aquí puedes cambiar los temas y ajustes de visualización.</p>
+                        
+                        <!-- Selector de temas para móvil -->
+                        <div class="form-section" style="margin-top: 2rem;">
+                            <h2 class="section-title">Tema de Color</h2>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                                <div class="theme-option-mobile" data-theme="tema-hospital">
+                                    <div class="theme-color-mobile" style="background: linear-gradient(135deg, #6A273A 0%, #8A374A 100%);"></div>
+                                    <span class="theme-name-mobile">Hospital</span>
+                                </div>
+                                <div class="theme-option-mobile" data-theme="tema-azul">
+                                    <div class="theme-color-mobile" style="background: linear-gradient(135deg, #2C3E50 0%, #3498DB 100%);"></div>
+                                    <span class="theme-name-mobile">Azul Profesional</span>
+                                </div>
+                                <div class="theme-option-mobile" data-theme="tema-verde">
+                                    <div class="theme-color-mobile" style="background: linear-gradient(135deg, #1B5E20 0%, #4CAF50 100%);"></div>
+                                    <span class="theme-name-mobile">Verde Salud</span>
+                                </div>
+                                <div class="theme-option-mobile" data-theme="tema-azul-medico">
+                                    <div class="theme-color-mobile" style="background: linear-gradient(135deg, #1565C0 0%, #42A5F5 100%);"></div>
+                                    <span class="theme-name-mobile">Azul Médico</span>
+                                </div>
+                                <div class="theme-option-mobile" data-theme="tema-gris">
+                                    <div class="theme-color-mobile" style="background: linear-gradient(135deg, #616161 0%, #9E9E9E 100%);"></div>
+                                    <span class="theme-name-mobile">Gris Profesional</span>
+                                </div>
+                                <div class="theme-option-mobile" data-theme="tema-purpura">
+                                    <div class="theme-color-mobile" style="background: linear-gradient(135deg, #7B1FA2 0%, #BA68C8 100%);"></div>
+                                    <span class="theme-name-mobile">Púrpura</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Modo claro/oscuro para móvil -->
+                        <div class="form-section">
+                            <h2 class="section-title">Modo de Visualización</h2>
+                            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                                <button class="btn" id="modoClaroMobile" style="flex: 1;">
+                                    <i class="fas fa-sun"></i> Modo Claro
+                                </button>
+                                <button class="btn" id="modoOscuroMobile" style="flex: 1;">
+                                    <i class="fas fa-moon"></i> Modo Oscuro
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Footer -->
+            <footer class="footer">
+                <p>Hospital Excelencia &copy; 2023 - Sistema de Dashboard Médico Avanzado</p>
+            </footer>
+        </main>
+    </div>
+    
+    <!-- Indicador flotante de tema actual -->
+    <div id="themeIndicator" class="theme-indicator" style="display: none;">
+        <i class="fas fa-palette"></i>
+        <span id="currentThemeName">Tema Hospital - Modo Claro</span>
+    </div>
+    
+    <script>
+        // GESTIÓN DE ESTADO
+        const config = {
+            tema: localStorage.getItem('hospital-theme') || 'tema-hospital',
+            modoOscuro: localStorage.getItem('hospital-mode') === 'oscuro' || false,
+            seccionActiva: localStorage.getItem('seccionActiva') || 'dashboard',
+            sidebarMini: localStorage.getItem('sidebar-mini') === 'true' || false
+        };
+        
+        // ELEMENTOS DEL DOM
+        const themeSelector = document.getElementById('themeSelector');
+        const themeOptions = document.getElementById('themeOptions');
+        const themeIndicator = document.getElementById('themeIndicator');
+        const currentThemeName = document.getElementById('currentThemeName');
+        const modeToggle = document.getElementById('modeToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const pageTitle = document.getElementById('pageTitle');
+        const userInfoHeader = document.getElementById('userInfoHeader');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const sidebarLogout = document.getElementById('sidebarLogout');
+        
+        // TÍTULOS DE SECCIONES
+        const sectionTitles = {
+            'dashboard': 'Dashboard',
+            'pacientes': 'Gestión de Pacientes',
+            'citas': 'Citas Médicas',
+            'personal': 'Personal Médico',
+            'inventario': 'Farmacia e Inventario',
+            'reportes': 'Reportes y Análisis',
+            'configuracion': 'Configuración'
+        };
+        
+        // INICIALIZACIÓN
+        document.addEventListener('DOMContentLoaded', function() {
+            // Aplicar configuración almacenada
+            aplicarTema(config.tema);
+            aplicarModoOscuro(config.modoOscuro);
+            aplicarSidebarMini(config.sidebarMini);
+            mostrarSeccion(config.seccionActiva);
+            
+            // Configurar eventos
+            configurarEventos();
+            
+            // Configurar placeholder para la imagen del logo
+            configurarLogo();
+            
+            // Animar barras del gráfico
+            setTimeout(animateBars, 500);
+            
+            // Actualizar interfaz para móvil/desktop
+            actualizarInterfazSegunPantalla();
+        });
+        
+        // FUNCIONES DE TEMA Y MODO OSCURO
+        function aplicarTema(tema) {
+            // Remover clases de tema anteriores
+            document.body.className = '';
+            
+            // Aplicar nuevo tema
+            document.body.classList.add(tema);
+            
+            // Aplicar modo oscuro si está activo
+            if (config.modoOscuro) {
+                document.body.classList.add('modo-oscuro');
+            }
+            
+            // Actualizar opción activa en dropdown
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.classList.remove('active');
+                if (option.dataset.theme === tema) {
+                    option.classList.add('active');
+                }
+            });
+            
+            // Actualizar opción activa en móvil
+            document.querySelectorAll('.theme-option-mobile').forEach(option => {
+                option.classList.remove('active');
+                if (option.dataset.theme === tema) {
+                    option.classList.add('active');
+                }
+            });
+            
+            // Actualizar texto del selector
+            const themeDisplayName = document.querySelector(`.theme-option[data-theme="${tema}"] .theme-name`)?.textContent || 'Hospital';
+            if (document.querySelector('.theme-text')) {
+                document.querySelector('.theme-text').textContent = themeDisplayName;
+            }
+            
+            // Guardar preferencia
+            config.tema = tema;
+            localStorage.setItem('hospital-theme', tema);
+            localStorage.setItem('hospital-theme-name', themeDisplayName);
+        }
+        
+        function aplicarModoOscuro(activar) {
+            if (activar) {
+                document.body.classList.add('modo-oscuro');
+                if (document.querySelector('.mode-icon')) {
+                    document.querySelector('.mode-icon').className = 'fas fa-moon mode-icon';
+                    document.querySelector('.mode-text').textContent = 'Oscuro';
+                }
+            } else {
+                document.body.classList.remove('modo-oscuro');
+                if (document.querySelector('.mode-icon')) {
+                    document.querySelector('.mode-icon').className = 'fas fa-sun mode-icon';
+                    document.querySelector('.mode-text').textContent = 'Claro';
+                }
+            }
+            
+            // Guardar preferencia
+            config.modoOscuro = activar;
+            localStorage.setItem('hospital-mode', activar ? 'oscuro' : 'claro');
+        }
+        
+        function aplicarSidebarMini(mini) {
+            if (mini) {
+                sidebar.classList.add('mini');
+                sidebarToggle.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            } else {
+                sidebar.classList.remove('mini');
+                sidebarToggle.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            }
+            
+            // Guardar preferencia
+            config.sidebarMini = mini;
+            localStorage.setItem('sidebar-mini', mini);
+        }
+        
+        // FUNCIONES DE NAVEGACIÓN SPA
+        function mostrarSeccion(seccionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar sección activa
+            const seccionActiva = document.getElementById(seccionId);
+            if (seccionActiva) {
+                seccionActiva.classList.add('active');
+                
+                // Actualizar título de página
+                pageTitle.textContent = sectionTitles[seccionId] || 'Dashboard';
+                
+                // Actualizar navegación activa
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href') === `#${seccionId}`) {
+                        item.classList.add('active');
+                    }
+                });
+                
+                // Guardar preferencia
+                config.seccionActiva = seccionId;
+                localStorage.setItem('seccionActiva', seccionId);
+            }
+        }
+        
+        // FUNCIONES DE LOGO
+        function configurarLogo() {
+            // Verificar si la imagen del logo existe, si no, mostrar un placeholder
+            const logoImg = document.getElementById('logoImg');
+            if (logoImg) {
+                logoImg.onerror = function() {
+                    this.onerror = null;
+                    this.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23fff'/%3E%3Cpath d='M50,20 L80,80 L20,80 Z' fill='%236A273A'/%3E%3Ctext x='50' y='95' text-anchor='middle' font-size='20' fill='%236A273A'%3EH%3C/text%3E%3C/svg%3E";
+                    this.alt = "Logo Hospital";
+                };
+            }
+        }
+        
+        // ACTUALIZAR INTERFAZ SEGÚN PANTALLA
+        function actualizarInterfazSegunPantalla() {
+            if (window.innerWidth <= 768) {
+                // En móvil, ocultamos la opción de configuración del menú
+                document.querySelectorAll('.configuracion-mobile').forEach(el => {
+                    el.style.display = 'block';
+                });
+                
+                // Asegurar que el header tenga altura correcta
+                document.querySelector('.topbar').classList.add('sticky');
+            } else {
+                // En desktop, mostramos los controles de tema
+                document.querySelectorAll('.configuracion-mobile').forEach(el => {
+                    el.style.display = 'none';
+                });
+            }
+        }
+        
+        // FUNCIÓN PARA CERRAR SESIÓN
+        function cerrarSesion() {
+            if (confirm('¿Está seguro que desea cerrar sesión?')) {
+                mostrarNotificacion('Cerrando sesión...', 'info');
+                // En una aplicación real, aquí iría la lógica de logout
+                setTimeout(() => {
+                    window.location.href = '#';
+                }, 1500);
+            }
+        }
+        
+        // FUNCIÓN PARA ABRIR/CERRAR SIDEBAR EN MÓVIL
+        function toggleSidebarMobile() {
+            sidebar.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+            document.body.classList.toggle('sidebar-active');
+            
+            // Si estamos cerrando el sidebar, también ocultamos el overlay
+            if (!sidebar.classList.contains('active')) {
+                sidebarOverlay.classList.remove('active');
+                document.body.classList.remove('sidebar-active');
+            }
+        }
+        
+        // CONFIGURACIÓN DE EVENTOS
+        function configurarEventos() {
+            // Abrir/cerrar selector de temas (solo desktop)
+            if (themeSelector) {
+                themeSelector.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    themeOptions.style.display = themeOptions.style.display === 'flex' ? 'none' : 'flex';
+                });
+            }
+            
+            // Cerrar selector de temas al hacer clic fuera
+            document.addEventListener('click', function(e) {
+                if (themeSelector && !themeSelector.contains(e.target)) {
+                    themeOptions.style.display = 'none';
+                }
+            });
+            
+            // Cambiar tema desde desktop
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const theme = this.getAttribute('data-theme');
+                    const themeDisplayName = this.querySelector('.theme-name').textContent;
+                    
+                    aplicarTema(theme);
+                    
+                    // Cerrar el selector
+                    themeOptions.style.display = 'none';
+                    
+                    // Mostrar indicador flotante
+                    const modoActual = config.modoOscuro ? ' - Modo Oscuro' : ' - Modo Claro';
+                    currentThemeName.textContent = themeDisplayName + modoActual;
+                    themeIndicator.style.display = 'flex';
+                    
+                    // Ocultar indicador después de 3 segundos
+                    setTimeout(() => {
+                        themeIndicator.style.display = 'none';
+                    }, 3000);
+                });
+            });
+            
+            // Cambiar tema desde móvil
+            document.querySelectorAll('.theme-option-mobile').forEach(option => {
+                option.addEventListener('click', function() {
+                    const theme = this.getAttribute('data-theme');
+                    const themeDisplayName = this.querySelector('.theme-name-mobile').textContent;
+                    
+                    aplicarTema(theme);
+                    
+                    // Mostrar indicador flotante
+                    const modoActual = config.modoOscuro ? ' - Modo Oscuro' : ' - Modo Claro';
+                    currentThemeName.textContent = themeDisplayName + modoActual;
+                    themeIndicator.style.display = 'flex';
+                    
+                    // Ocultar indicador después de 3 segundos
+                    setTimeout(() => {
+                        themeIndicator.style.display = 'none';
+                    }, 3000);
+                    
+                    // Volver a dashboard
+                    mostrarSeccion('dashboard');
+                    
+                    // Cerrar sidebar en móvil
+                    if (window.innerWidth <= 1024) {
+                        toggleSidebarMobile();
+                    }
+                });
+            });
+            
+            // Cambiar modo claro/oscuro desde desktop
+            if (modeToggle) {
+                modeToggle.addEventListener('click', function() {
+                    const nuevoModo = !config.modoOscuro;
+                    aplicarModoOscuro(nuevoModo);
+                    
+                    // Mostrar indicador flotante
+                    const currentTheme = document.querySelector('.theme-option.active .theme-name')?.textContent || 'Hospital';
+                    const modoActual = nuevoModo ? ' - Modo Oscuro' : ' - Modo Claro';
+                    currentThemeName.textContent = currentTheme + modoActual;
+                    themeIndicator.style.display = 'flex';
+                    
+                    // Ocultar indicador después de 3 segundos
+                    setTimeout(() => {
+                        themeIndicator.style.display = 'none';
+                    }, 3000);
+                });
+            }
+            
+            // Cambiar modo claro/oscuro desde móvil
+            document.getElementById('modoClaroMobile')?.addEventListener('click', function() {
+                aplicarModoOscuro(false);
+                mostrarNotificacion('Modo claro activado', 'success');
+                mostrarSeccion('dashboard');
+                
+                // Cerrar sidebar en móvil
+                if (window.innerWidth <= 1024) {
+                    toggleSidebarMobile();
+                }
+            });
+            
+            document.getElementById('modoOscuroMobile')?.addEventListener('click', function() {
+                aplicarModoOscuro(true);
+                mostrarNotificacion('Modo oscuro activado', 'success');
+                mostrarSeccion('dashboard');
+                
+                // Cerrar sidebar en móvil
+                if (window.innerWidth <= 1024) {
+                    toggleSidebarMobile();
+                }
+            });
+            
+            // Navegación del sidebar
+            document.querySelectorAll('.nav-link').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    const seccionId = href.substring(1);
+                    
+                    // Evitar que el enlace de cerrar sesión cambie de sección
+                    if (seccionId === 'logout-sidebar') {
+                        return;
+                    }
+                    
+                    mostrarSeccion(seccionId);
+                    
+                    // Cerrar sidebar en móvil
+                    if (window.innerWidth <= 1024) {
+                        toggleSidebarMobile();
+                    }
+                });
+            });
+            
+            // Toggle sidebar mini (solo desktop)
+            sidebarToggle.addEventListener('click', function() {
+                // Solo permitir en desktop
+                if (window.innerWidth > 1024) {
+                    aplicarSidebarMini(!config.sidebarMini);
+                }
+            });
+            
+            // Menú móvil
+            mobileMenuBtn.addEventListener('click', toggleSidebarMobile);
+            
+            // Overlay para cerrar sidebar en móvil
+            sidebarOverlay.addEventListener('click', toggleSidebarMobile);
+            
+            // Cerrar sidebar con ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+                    toggleSidebarMobile();
+                }
+            });
+            
+            // Información de usuario - click
+            userInfoHeader.addEventListener('click', function() {
+                mostrarNotificacion('Perfil de usuario', 'info');
+            });
+            
+            // Botón de salir en header
+            logoutBtn.addEventListener('click', cerrarSesion);
+            
+            // Botón de salir en sidebar
+            sidebarLogout.addEventListener('click', function(e) {
+                e.preventDefault();
+                cerrarSesion();
+                
+                // Cerrar sidebar en móvil
+                if (window.innerWidth <= 1024) {
+                    toggleSidebarMobile();
+                }
+            });
+            
+            // Guardar formulario de paciente
+            document.getElementById('savePatient')?.addEventListener('click', function() {
+                if (validarFormularioPaciente()) {
+                    mostrarNotificacion('Paciente guardado exitosamente', 'success');
+                    // En una aplicación real, aquí se enviarían los datos al servidor
+                } else {
+                    mostrarNotificacion('Por favor complete los campos requeridos', 'error');
+                }
+            });
+            
+            // Cancelar formulario
+            document.getElementById('cancelForm')?.addEventListener('click', function() {
+                if (confirm('¿Está seguro que desea cancelar? Los cambios no guardados se perderán.')) {
+                    mostrarSeccion('dashboard');
+                }
+            });
+            
+            // Nuevo reporte
+            document.getElementById('nuevoReporte')?.addEventListener('click', function() {
+                mostrarNotificacion('Nuevo reporte creado exitosamente', 'success');
+            });
+            
+            // Barra de búsqueda
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        mostrarNotificacion(`Buscando: "${this.value}"`, 'info');
+                        this.value = '';
+                    }
+                });
+            }
+            
+            // Redimensionar ventana
+            window.addEventListener('resize', function() {
+                actualizarInterfazSegunPantalla();
+                
+                // Cerrar sidebar en móvil si se cambia a desktop
+                if (window.innerWidth > 1024) {
+                    if (sidebar.classList.contains('active')) {
+                        toggleSidebarMobile();
+                    }
+                }
+                
+                // Si estamos en desktop y el sidebar está en modo mini pero la pantalla es pequeña, desactivar mini
+                if (window.innerWidth <= 1024 && config.sidebarMini) {
+                    aplicarSidebarMini(false);
+                }
+            });
+        }
+        
+        // VALIDACIÓN DE FORMULARIO
+        function validarFormularioPaciente() {
+            let valido = true;
+            
+            // Obtener todos los campos requeridos en la sección de pacientes
+            const camposRequeridos = document.querySelectorAll('#pacientes input[required], #pacientes select[required]');
+            
+            camposRequeridos.forEach(campo => {
+                if (!campo.value.trim()) {
+                    campo.style.borderColor = '#F44336';
+                    valido = false;
+                } else {
+                    campo.style.borderColor = getComputedStyle(document.documentElement).getPropertyValue('--bordes');
+                }
+            });
+            
+            return valido;
+        }
+        
+        // FUNCIONES DE NOTIFICACIONES
+        function mostrarNotificacion(mensaje, tipo = 'info') {
+            // Crear elemento de notificación
+            const notification = document.createElement('div');
+            
+            let icono = 'info-circle';
+            if (tipo === 'success') icono = 'check-circle';
+            if (tipo === 'error') icono = 'exclamation-circle';
+            if (tipo === 'warning') icono = 'exclamation-triangle';
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 70px; /* Debajo del header en móvil */
+                right: 15px;
+                background: ${tipo === 'success' ? 'var(--degradado-success)' : tipo === 'error' ? 'var(--degradado-danger)' : tipo === 'warning' ? 'var(--degradado-warning)' : 'var(--degradado-info)'};
+                color: white;
+                padding: 0.8rem 1.2rem;
+                border-radius: 6px;
+                box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+                z-index: 10000;
+                font-weight: 500;
+                animation: slideIn 0.3s ease-out;
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                max-width: 300px;
+                font-size: 0.85rem;
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas fa-${icono}"></i>
+                <span>${mensaje}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remover después de 3 segundos
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // ANIMACIÓN DE BARRAS DEL GRÁFICO
+        function animateBars() {
+            const bars = document.querySelectorAll('.bar');
+            bars.forEach(bar => {
+                const currentHeight = bar.style.height;
+                bar.style.height = '0%';
+                
+                setTimeout(() => {
+                    bar.style.height = currentHeight;
+                }, 300);
+            });
+        }
+        
+        // Agregar estilos para animaciones
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            
+            /* Animación para las barras del gráfico */
+            .bar {
+                transition: height 1s ease-out;
+            }
+            
+            /* Estilos para opciones de tema en móvil */
+            .theme-option-mobile {
+                padding: 1rem;
+                border-radius: 8px;
+                border: 1px solid var(--bordes);
+                text-align: center;
+                cursor: pointer;
+                transition: all 0.3s;
+                background-color: var(--tarjetas);
+            }
+            
+            .theme-option-mobile:hover,
+            .theme-option-mobile.active {
+                border-color: var(--primario);
+                box-shadow: 0 3px 10px var(--sombra);
+            }
+            
+            .theme-option-mobile.active {
+                background-color: rgba(106, 39, 58, 0.1);
+            }
+            
+            .theme-color-mobile {
+                width: 100%;
+                height: 40px;
+                border-radius: 6px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .theme-name-mobile {
+                font-weight: 500;
+                font-size: 0.9rem;
+                color: var(--texto);
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Simular datos en tiempo real (para el dashboard)
+        setInterval(() => {
+            // Actualizar tiempo de espera aleatoriamente
+            const waitTimeElement = document.querySelector('.metric-card:nth-child(4) .metric-value');
+            if (waitTimeElement) {
+                const currentTime = parseInt(waitTimeElement.textContent);
+                const change = Math.random() > 0.5 ? 1 : -1;
+                const newTime = Math.max(15, Math.min(35, currentTime + change));
+                waitTimeElement.textContent = newTime + ' min';
+                
+                // Actualizar tendencia
+                const trendElement = document.querySelector('.metric-card:nth-child(4) .metric-trend');
+                if (trendElement) {
+                    if (change > 0) {
+                        trendElement.className = 'metric-trend trend-down';
+                        trendElement.innerHTML = '<i class="fas fa-arrow-up"></i><span>+' + change + ' min</span>';
+                    } else {
+                        trendElement.className = 'metric-trend trend-up';
+                        trendElement.innerHTML = '<i class="fas fa-arrow-down"></i><span>' + change + ' min</span>';
+                    }
+                }
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

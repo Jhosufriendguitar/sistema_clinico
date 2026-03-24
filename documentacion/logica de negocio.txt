@@ -1,0 +1,147 @@
+Gemini ha dicho
+Aquí tienes la transcripción completa y organizada de los documentos que contienen la lógica de negocio para el desarrollo del Sistema de Gestión Hospitalaria (HIS).
+
+DOCUMENTO MAESTRO DE LÓGICA DE NEGOCIO (HIS)
+Este resumen consolida todas las reglas, jerarquías y flujos para el desarrollo de tu Sistema de Gestión Hospitalaria (HIS).
+
+1. Módulo de Admisión y Registro de Pacientes
+El sistema permite tres niveles de entrada dependiendo de la urgencia y el tipo de servicio:
+
+Registro Ambulatorio: Captura de datos básicos (Nombre, Celular). Orientado a consultas externas o emergencias menores.
+
+Registro de Emergencia: Captura mínima (Nombre, Celular, CI). Permite atención inmediata y debe poder regularizarse a datos ambulatorios o internación posteriormente.
+
+Registro de Internación (Admisión Completa): Requiere datos detallados, información de un familiar responsable y diferenciación obligatoria entre Paciente Particular o Asegurado (configurando qué cubre y qué no el seguro).
+
+Servicios Externos (Venta Directa): Para personas que solo vienen por Rayos X, Laboratorio, Eco o Farmacia. Se registran datos mínimos para verificar que no tienen seguro ni descuentos aplicables.
+
+2. Módulo Médico y Atención Clínica
+El médico es el eje de la información clínica y operativa:
+
+Gestión de Citas: Recibe pacientes con datos esenciales y tiene la potestad de elevar el registro a Ambulatorio para vincular el CI y crear un historial permanente.
+
+Privacidad de Atención: El médico puede habilitar la opción de ser el único en atender a un paciente. Solo el Administrador puede deshabilitar este bloqueo en caso de necesidad.
+
+Órdenes Médicas: Genera solicitudes de Farmacia, Rayos X, Lab y Eco. Estas órdenes generan un cargo preventivo en la cuenta del paciente.
+
+Protocolo de Cirugía:* Requiere solicitud de quirófano y registro de internación completo.
+
+Exige la carga de permisos/consentimientos firmados.
+
+Flujo: Pre-operatorio → Cirugía → Post-operatorio → Epicrisis.
+
+3. Control de Servicios y Auditoría de Cargos
+Regla de oro: No se cobra lo que no se entrega, pero no se borra sin rastro.
+
+Confirmación de Servicio: Los cargos de Rayos X, Lab, Eco y Farmacia solo se suman al total de la cuenta cuando el encargado del departamento sube el resultado o confirma la entrega.
+
+Cancelación con Token: Si una orden médica no se realiza, no puede simplemente borrarse. Se requiere un Token de Auditoría y una justificación para dar de baja el cargo preventivo.
+
+Integridad del Alta: El sistema impide cerrar la cuenta o dar el alta si existen órdenes pendientes de realizar o cancelar.
+
+4. Enfermería y Farmacia
+Enfermería: Gestión de Kardex, Notas de evolución y registro de Signos Vitales. El Administrador habilita quién puede gestionar la entrega de guardia.
+
+Farmacia: CRUD completo de medicamentos, control de stock por lotes, gestión de proveedores y alertas de caducidad.
+
+Atiende órdenes internas (médicos) y ventas directas (recepción).
+
+Seguridad CRUD: Cualquier modificación o eliminación en estos módulos requiere el Token del Auditor o la habilitación de un superior autorizado.
+
+5. Cajas y Gestión Financiera
+Consolidación Automática: Cajas suma cargos por admisión, días de cama, estudios confirmados, honorarios médicos y farmacia.
+
+Diferenciación de Cobro: Aplica automáticamente porcentajes de cobertura según la aseguradora configurada por el Administrador.
+
+Cierre de Turno: Reportes de arqueo de caja (efectivo, tarjeta, etc.) con alertas al Auditor en caso de diferencias.
+
+6. Roles de Control Maestro
+Administrador (Gestor de Recursos)
+Registro de personal y asignación de usuarios/roles.
+
+Restricción de acceso al módulo de Emergencias (solo médicos designados).
+
+Habilitación por niveles para que los médicos registren pacientes (Ambulatorio → Completo).
+
+Permisos cruzados entre Recepción y Caja (sin deshabilitar sus funciones base).
+
+Configuración de infraestructura: Camas, salas, unidades médicas y catálogo de aseguradoras.
+
+Auditor (Garante de Integridad)
+Generación de Tokens: Único responsable de proveer códigos para editar o borrar registros sensibles.
+
+Supervisión de Ingresos: Monitoreo constante de los flujos de caja y farmacia.
+
+Reporte de Cambios (Logs): Acceso a un historial inalterable de todos los movimientos y modificaciones del sistema ("quién hizo qué y por qué").
+
+REGLAS ADICIONALES Y FLUJOS DE SEGURIDAD
+1. El "Escudo" de Enfermería (Restricción de Atención)
+Para evitar que se administren medicamentos o se realicen procedimientos sin respaldo legal:
+
+Bloqueo de Acción: El personal de enfermería no puede registrar una aplicación de medicamento o un procedimiento en el Kardex si no existe una Orden Médica activa o una Nota de Evolución reciente que lo respalde.
+
+Excepción de Emergencia: Solo en el módulo de "Emergencia" (y bajo permiso del Administrador) se permite un registro rápido, pero el sistema exigirá que el médico regularice la orden en un tiempo máximo (ej. 2 horas) o lanzará una alerta al Auditor.
+
+2. Sistema de Alertas para Médicos (Flujo Obligatorio)
+El software actuará como un asistente que impide saltarse pasos críticos:
+
+Alerta de Diagnóstico: Si el médico intenta generar una receta o una orden de cirugía sin haber llenado la Nota de Evolución o el cuadro de Diagnóstico (CIE-10), el sistema mostrará un aviso: "Acción bloqueada: Debe registrar la evolución del paciente antes de emitir órdenes".
+
+Alerta de Consentimiento: Si el médico programa una cirugía, el sistema mantendrá una alerta roja en su panel hasta que se confirme que el Consentimiento Informado ha sido subido o marcado como firmado.
+
+Alerta de Registro: Si un médico habilitado para "Registro Ambulatorio" intenta pedir estudios de alta complejidad, el sistema le recordará que debe elevar el nivel de registro del paciente (pedir CI o datos completos).
+
+3. Matriz de Admisión y Niveles de Registro
+Ambulatorio: Datos básicos (Nombre/Celular). El médico puede subirlo de nivel para crear historial con CI.
+
+Emergencia: Datos mínimos para atención inmediata. Alerta de Regularización: El sistema notificará a Admisión que faltan datos si el paciente permanece más de 4 horas.
+
+Internación: Registro Completo (Seguros, Familiares, Camas). El sistema bloquea la asignación de cama si falta el contacto de emergencia.
+
+4. Ciclo de Órdenes y Auditoría (Confirmación vs. Cancelación)
+Cargos Preventivos: Toda orden médica genera un cobro en espera.
+
+Ejecución Obligatoria: El cobro solo se hace real cuando el departamento (Rayos X, Lab, Farma) marca como "Realizado" y sube el archivo/resultado.
+
+Token de Auditoría: Si una orden no se realizó, el encargado debe pedir un Token al Auditor para explicar por qué se cancela y eliminar el cargo de la cuenta.
+
+5. Control de Inventario y Ventas (Farmacia)
+CRUD Protegido: Modificar stock o fechas de vencimiento requiere Token de Auditoría.
+
+Venta Directa: Recepción puede vender medicamentos a particulares (sin seguro). Farmacia descuenta el stock y Cajas confirma el ingreso.
+
+Alertas de Caducidad: Reporte visual de medicamentos próximos a vencer.
+
+6. Jerarquía de Usuarios y Permisos (Administrador y Auditor)
+Administrador (El Arquitecto):
+
+Asigna quién atiende Emergencias (restringe el acceso al resto).
+
+Habilita niveles de registro para médicos.
+
+Gestiona la Entrega de Guardia de enfermería.
+
+Configura Salas, Camas, Unidades Médicas y Aseguradoras (porcentajes y exclusiones).
+
+Puede dar permisos de Caja a Recepción (pero no puede borrar los módulos base).
+
+Auditor (El Vigilante):
+
+Generador de Tokens: Único que autoriza ediciones o eliminaciones de datos ya guardados.
+
+Control de Ingresos: Ve reportes de todo el dinero que entra al hospital.
+
+Logs de Cambios: Tiene un reporte maestro de "Quién hizo qué". Si un médico se saltó una alerta o si un enfermero intentó registrar sin orden, el Auditor recibe una notificación.
+
+Resumen del Flujo de Seguridad "Paso a Paso":
+Admisión: El paciente entra (Ambulatorio/Emergencia/Internación).
+
+Médico: Debe escribir Evolución → Luego puede crear Orden. (Si salta el paso, hay ALERTA).
+
+Enfermería: Ve la orden → Ejecuta y registra en Kardex. (Si no hay orden, hay BLOQUEO).
+
+Departamentos: Realizan estudio → Suben resultado → El cargo se Confirma.
+
+Caja: Verifica que no haya órdenes pendientes (O se pagan o se cancelan con TOKEN).
+
+Alta: El paciente sale solo cuando la cuenta está en cero y el médico firma la Epicrisis.

@@ -1,0 +1,2439 @@
+ logica de negocio "realizaremos un sistema completo te dare un breve resumen de la logica de negocio por favor empezamos con el usuario de recepcion, quien registrara al paciente y la cita, que tambien tenga acceso a dar un pase basico a emergencias, bueno empezara para las citas medicas te doy la opcion de que lo hagas del modo mas optimo que consideres (porque para reservar citas no se podra pedir muchos datos talvez lo mas basico como nombre y celular y aqui entraremos a los tiempos de cita que puede tener uno general o que el doctor podra limitar cuando entree al sistema con su cuenta pero que ea opcional si el quiere e lo contrario la recepcionista vera libre todo su horario), pero el que mas preocupa es el de registro paciente (aqui registraremos) al paciente de dos formas una que lo haga en dos partes con solo datos basicos del paciente y en esta base de datos aun no se ve pero ya se agrego profesion y apellido de casada que solo se habilitara si sale casada/o y/o viuda/o, y otra opcion donde se registrara todo lo mismo a los mismos campos (pero este sera todo integrado en uno solo) es decir me explico porque dos formas de ingresar lo mismo a veces por ser un hospital no se puede registrar todos los datos de una sola vez y se agrega lo mas importante (por eso dos manera una donde te permitira terminar el registro despues y otra donde se pueda hacer un registro total), y al igual que para las citas medicas que se de un pase al de emergencias que funcione como un triage, para demostrar la importancia de atencion con los datos minimos y mas importantes (el de emergencia tendra la opcion completar el registro y tambien llenar la admision del paciente), y eso seria todo por parte de la recepcion hasta el final donde le tocara hacer el informe de los cobros totales, y pasarselos a caja, que tambien puede tener el control para ver los pacientes y sus gastos.
+pasaremos al medico que como dijimos ya tiene el control para habilitar su horario de pacientes si el desea de lo contrario se le habilitara por defecto todo el horario (ahi puedes hacerlo de la manera mas optima y conocida que hay registro de citas medicas), vamos por la parte de internacion que se le habilite interrogatorio (donde se hara los primeros pasos para saber el estado del paciente, con las preguntas basicas para hacer un interrogatorio), luego de ser necesario que se habilite un examen de especialidad que puede realizarlo el mismo o pasarlo a otro medico (donde se hara un examen mas exhaustivo del estado del paciente), luego se hara una orden medica donde se registrara la evolucion y la orden medica para que la sigan las enfermeras, hay entraran las enfermeras que haran sus kardex y us notas de enfermeria que desribiremos mas adelante, luego el doctor tambien que tenga la opcion de pedir una cirugia (donde se debe generar el formulario para llenar el consentimiento informado con los datos de la base de datos), tambien aqui nos debe dar la opcion a solicitar un quirofano  que tendra como un formulario para citas para ver los horarios disponibles y que se pueda llenar los requisitos necesarios como anestesiologo de ser necesario y por ultimo aqui nos debe dar una opcion para generar una descripcion de la operacion, y por ultimo llega la parte de la epicrisis para dar de alta o talvez para pasar a otro medico (con los datos que ya tiene la base de datos), pasaremos al de las enfermeras que tendran un que llenar un kardex con los datos de la base de datos que se optimice el registro con los datos que puedan ser con combo box para un llenado mas rapido por favor, y en la nota de enfermeria tendra el siguiente formato que nos "Sistema: Registro de Notas de Enfermería con Control Individual por Tarjeta
+
+Objetivo: Permitir a enfermeras registrar medicamentos y observaciones con referencia a órdenes médicas, controlando individualmente qué registros están habilitados para edición.
+
+Componentes Principales:
+Órdenes Médicas (arriba)
+
+Muestra última orden activa
+
+Botón desplegable para ver historial
+
+Información de referencia no editable
+
+Formulario de Registros
+
+5 tarjetas iniciales (expandible)
+
+Cada tarjeta contiene:
+
+Campo hora (time input)
+
+Textarea para medicamentos/tratamientos
+
+Textarea para observaciones
+
+Interruptor deslizable de habilitación
+
+Botón de eliminación (excepto primera)
+
+Sistema de Habilitación Individual
+
+Cada tarjeta tiene toggle switch independiente
+
+Estado visual diferenciado (color borde/fondo)
+
+Primer registro habilitado por defecto
+
+Nuevos registros deshabilitados por defecto
+
+Gestión Dinámica
+
+Agregar/eliminar tarjetas
+
+Validación antes de guardar
+
+Restablecimiento de formulario
+Lógica de Implementación:
+Estado por Tarjeta: Cada tarjeta mantiene su propio estado habilitado
+
+Desacoplamiento: Las tarjetas no dependen entre sí
+
+Persistencia Local: Datos en memoria listos para enviar a backend
+
+Validación Contextual: Solo valida tarjetas habilitadas
+
+Este sistema permite flexibilidad en el registro (no siempre se necesitan 5 registros) mientras mantiene estructura consistente y referencias médicas accesibles.", y ahora vamos por la parte principal par el administrador que creara al personal llenando su usuario y que el sistema no deje repetir usuario que controle eso una vez creado el usuario con su rol respectivo que haya la opcion de mostrar su tiempo de uso y cuando entro y que le de permiso de terminar una sesion (no olvidemos que muy aparte le deje un crud modificar todo y habilitar y deshabilitar usuarios como boorar y modificar y que si fuera necesario pueda ver la contrasenia guardada por motivos d seguridad que este solo se pueda ver dando click a un ojito como lo hace google), tambien que se pueda crear todo lo necesario para el hospital, como las unidades hospitalarias, las salas y camas y las empresas con que esta asegurado un paciente (esa tabla esta tambien en la base de datos), vamos por emergencia que ya dijimos que tiene la opcion de registrara y se le puede mostrar un aviso de recepcion si es urgente o en que estado esta, yuna vez ingresado el de emergencias pueda llenar el motivo de la consulta, enfermedad actual, y el examen fisico general (donde abra estado general), esado de consciencia), piel y mucosas(donde dira al go como hidratas deshidratadas y otro normocoloradas, palidas y el ultimo ictericas y cianoticas) signos vitales y supor en otra opcion que haya para el examen fisico segmentado donde se habilitara segun lo que el de emergencias necesite por ejemplo el de cabeza solo se habilitara si el lo habilita, de igual manera para el torax, corazon, pulmones, abdomen, extreemidades superiores e inferiores, y por ultimo DIAGNOSTICO, Y EL TRATAMIENTO. vamos a farmacias que tendra todo lo necesario para cumplir con una farmacia ya hecha en la base de datos registro, ingreso de nuevos productos, un crud completo para agregar proveedores, etc y que le salga un informe si un paciente necesite algun medicamento y se le pueda incluir en su cuenta, que haya la opcion de laboratorios y rayos x que puedan subir documentos basicos para los pacientes de ser necesario el de laboratorio documentos y de rayos x imagenes sencillas como png, ahora oraganizalo de la mejor manera para que pueda saber el paciente cuanto esta costando todo es decir que haya la opcion de tener un estado de cuenta por usar quirofano, por usar las salas, por los medicamentos y del doctor sea opcional porque los medicos variaran segun su tratamiento, pero que se pueda mostrar y si el medico tiene fijo su pago que se pueda llenar pero que haya la opcion de modificar del medico y que quede bien especificado que del medico seria variable, pero que se pueda mostrar un estado de cuenta de cuanto esta gastando hasta el momento el paciente, y ahora vamos por los reportes que generaremos vamos a empezar otra vez por admision que se genere el registro del paciente con la opcion de imprimir el registro, con todos los datos introducidos y que tenga un espacio para que pueda firmar eso solo si se lleno toda la admision, al igual el medico que tenga la opcion de imprimir el interrogatorio, el examen, la orden medica, la solicitud de quirofano, el mas importante consentimiento informado (dale un formato formal a todos los informes), al igual para epicrisis que se pueda imprimir, al igual el kardex y las notas de enfermeria, al igua que el estado de la cuenta el cual solo se podra dar de alta una vez generado el estado de cuenta el de admisiones y cajas puedan dar de alta al paciente. en farmacia igual pueda imprimir reportes de media hoja carta, para los ingresos y salidas de medicamentos que se pueda sumar el valor de cada medicamento al estado de cuenta del paciente y que la de enfermeria pueda ver los pacientes habilitados y si se suma la cuenta de medicamentos al paciente internado, y que pueda vender a gente particular con los datos mas basicos, al igual que admisiones pueda dar un servicio rapido talvez solo es una inyeccion con los datos minimos como nombre y cedula, a un paciente que solo quiere algo rapido (algo como atencion rapida y que le salga a farmacia asi tambien porque para una inyeccion puede comprar el inyectable y su medicamento de manera rapida que haya esa opcion tanto para farmacia y recepcion sin complicar el sistema) , y por ultimo que haya una opcion de seguimiento donde se muestre todo lo que se hizo al paciente (es decir que haya un resumen de todo lo que se le hizo o se le esta haciendo al paciente), por ultimo generaremos un dashboard para cada usuario diferente para la de admisiones que le muestre los pacientes atendidos, las camas libres, el registro de los pacientes ya con cita para los medicos, y todos los datos estadisticos que necesite la de admisiones, asi mismo para el doctor que le muestre los datos estadisticos que requiera todo que salga de la base de datos como pacientes que le fueron asignados y que debe revisar, si hay que hacer evolucion de algun paciente, y si se le concedio la sala de quirofano y todo lo necesario para el medico, para la enfermera que nos muestre los pacientes por sala los kardex por pacientes que se vea que hizo otra enfermera, y los datos estadisticos necesario, tambien para la de farmacia que haya un dashboar para farmacia donde se mostrara si le pidieron medicamentos para pacientes internados, si de admisiones le paso alguna persona que requiera una compra rapida donde dijimos se registrara con datos basicos, en laboratorio igual los datos basicos para estadisticas y si se requiere algun laboratorio para los pacientes, asi mismo para el de rayos x que le salga si se necesitan alguna tomografia, rayos x etc, con la opcion tambien de que se pueda registrar con los datos minimos ya que vienen personas solo a sacarse un rayos x y se van.
+otra cosa que no hay que olvidar es que pueda generar reportes tanto de pacientes, y que deje escoger por filtros los asegurados y los particulares (asi mismo los que ingresaron por emergencias los que se quedaron o los que se fueron rapido porque solo era algo sin complicacion), seleccionando fechas, tambien reportes de uso de quirofano por que medicos que tenga el filtro de fechas y que medicos los usaron y tabien que filtre por que procedimientos fue que se uso, en farmacia todos los reportes que tiene que tener una farmacia por fechas medicamentos que estan llegando al limite de stock, medicamentos que ya estan cerca a la fecha de vencimiento eso tambien podria estar en el dashboar de farmacia. la enfermeras que puedan imprimir sus reportes de a quienes atendieron y en que momento por eseo con seleccion de fechas, y lo  mismo para los de rayos x y laboratorio a quienes hicieron con selecion de fechas y que haya una forma de controlar los pedidos de rayos x y laboratorios, (ya sean por los medicos  o tal vez alguien solo vino a pedir esos servicios de ser asi tendra el registro corto que es con datos minimos, pero si es el doctor que haya una manera de controlar), y otra cosa es que se pueda programar los horarios de las enfermeras (con horarios y si se hara cambio de horario que se especifique si sera por reemplazo o descuento a salario), control de uso de sistema. que el valor se vaya acumulando mediante va usando los diferentes servicios y que farmacia tenga todo como un peque;o registro de los proveedores, kardex para inventarios, y que se pueda sacar notas de entrada y salida de medicamentos.y que al final se pueda hacer un resumen de todo lo que se hizo al pacciente como un historial, muy aparte de que se guarde todo los registros de los procedimientos que se hizo( esto por si vuelve y que el doctor tengo a mano lo mas importante del paciente si este vuleve). " y el antiguo sistema tenia este dise;o : "1. Pestaña: Admisión (IMG_...539)
+Esta es la ficha de registro inicial del paciente.
+
+Inputs principales: Número de historia, fecha y hora de ingreso/alta, profesión, dirección y teléfono.
+
+Secciones específicas: * Datos de la Institución o Empresa.
+
+Datos del Médico (Nombre y Especialidad).
+
+Datos de Familia o Responsable (Nombre, parentesco, dirección y teléfono).
+
+Datos de la Enfermera de turno que realiza el registro.
+
+2. Pestaña: Habitación (IMG_...593)
+Gestiona la ubicación física del paciente dentro de la clínica.
+
+Secciones:
+
+Salas y camas asignadas: Una tabla para registrar el historial de movimientos del paciente (sala, cama, pabellón).
+
+Información de Salas y Camas: Un listado maestro a la derecha que muestra la disponibilidad (ej. Pabellón A, Habitación Preferencia, Habitación Especial).
+
+3. Pestaña: Interrogatorio (IMG_...558)
+Se enfoca en la primera evaluación médica y constantes vitales.
+
+Inputs de signos vitales: Peso, Estatura, Temperatura (Axial/Rectal), Pulso, Presión Arterial, Frecuencia Cardíaca y Respiratoria.
+
+Campos de texto: Diagnóstico de ingreso y un cuadro amplio a la derecha para el "Interrogatorio detalle" (Anamnesis).
+
+4. Pestaña: Examen (IMG_...509 y ...602)
+Registra la valoración física especializada.
+
+Secciones: Una tabla cronológica de exámenes a la izquierda.
+
+Campos de texto libre: Antecedentes Importantes, Anamnesis de Especialidad, Examen Físico de Especialidad y Diagnóstico de Especialidad.
+
+5. Pestaña: Orden Médica (IMG_...607)
+Es la sección de prescripciones.
+
+Tabla de órdenes: Registra fecha, hora y el nombre del médico que da la instrucción.
+
+Evolución y Órdenes: Dos cuadros de texto grandes para describir la progresión diaria del paciente y las indicaciones terapéuticas específicas.
+
+6. Pestaña: Kardex Enf. (Kardex de Enfermería) (IMG_...610)
+Control administrativo de cuidados de enfermería.
+
+Inputs: Una tabla simple para registrar la fecha, una descripción del cuidado realizado y una columna específica para "Cuidados" (procedimientos realizados al paciente).
+
+7. Pestaña: Nota Enf. (Notas de Enfermería) (IMG_...613)
+Seguimiento clínico realizado por el personal de enfermería.
+
+Estructura: Tabla de registro (Fecha, Hora, Enfermera).
+
+Campos detallados: Cuadros para "Medicamentos y Tratamientos" y un cuadro para "Observaciones" generales sobre el estado del paciente en el turno.
+
+8. Pestaña: Cirugía (IMG_...617)
+Documentación para procedimientos quirúrgicos.
+
+Secciones: * Consentimiento Informado: Registro de documentos firmados.
+
+Solicitud de Quirófano: Espacio para programar la intervención.
+
+Descripción de la Operación: Tabla con campos técnicos para Diagnóstico Pre-operatorio, Diagnóstico Post-operatorio, tipo de operación y tipo de anestesia.
+
+9. Pestaña: Epicrisis (IMG_...621)
+Es el resumen del alta médica.
+
+Datos finales: Resumen de datos clínicos, diagnóstico de ingreso vs. diagnóstico de egreso.
+
+Resultados: Cuadros para Exámenes complementarios, Tratamiento Quirúrgico, Tratamiento Médico y Complicaciones.
+
+Pronóstico: Espacios para pronóstico Vital y Funcional, Control/Seguimiento y Recomendaciones finales. " para que los usuarios no tengan mucho problema podemos tratar de respetar como guardaban los datos "solo de recepcion te dire como quiero que sea porque eso si sera mas completo : SECCIÓN 1: INFORMACIÓN DEL PACIENTE
+┌─────────────────────────────────────────────────┐
+│ Número de Historia: [HCE-2024-00123] (auto)     │
+│ Nombre: [JUAN PÉREZ GÓMEZ] (auto desde reg.)   │
+│ Fecha Nacimiento: [15/05/1988] (auto)          │
+│ Edad: [35 años] (auto-calculado)               │
+│ Sexo: [Masculino] (auto)                       │
+│ Profesión: [Ingeniero] (auto desde registro)   │
+└─────────────────────────────────────────────────┘
+
+SECCIÓN 2: DETALLES DE INTERNACIÓN
+┌─────────────────────────────────────────────────┐
+│ Fecha de Ingreso: [15/01/2024] [CALENDARIO]     │
+│ Hora de Ingreso: [14:30] [RELOL]               │
+│ Fecha de Alta: [__/__/____] (inicial vacío)    │
+│ Hora de Alta: [__:__] (inicial vacío)          │
+│ Sala: [▾ Seleccionar...] (dropdown salas)      │
+│ Dirección: [Calle 123, Zona Central] (auto)    │
+│ Teléfono: [70000000] (auto desde registro)     │
+└─────────────────────────────────────────────────┘
+
+SECCIÓN 3: ENTIDADES Y PERSONAL
+┌─────────────────────────────────────────────────┐
+│ Institución/Empresa: [▾ SEGURO PÚBLICO]        │
+│ Médico: [▾ Dr. Carlos López] (dropdown médicos)│
+│ Especialidad: [Cirugía General] (auto desde médico)│
+└─────────────────────────────────────────────────┘
+
+SECCIÓN 4: INFORMACIÓN DE FAMILIARES/RESPONSABLES
+┌─────────────────────────────────────────────────┐
+│ Nombre del Familiar/Responsable: [__________] * │
+│ Parentesco: [▾ PADRE] *                         │
+│ Dirección: [_________________________] *        │
+│ Teléfono: [__________] *                        │
+│                                                 │
+│ ☐ Menor de Edad (activar campos padres)        │
+│   • Nombre del Padre: [_________________]       │
+│   • Nombre de la Madre: [_______________]       │
+└─────────────────────────────────────────────────┘
+
+SECCIÓN 5: DATOS ADMINISTRATIVOS
+┌─────────────────────────────────────────────────┐
+│ Enfermera de Turno: [María López] (auto según horario)│
+│ Encargado: [Ana Martínez] (usuario actual)      │
+│ Fecha de Registro: [15/01/2024 14:35] (auto)    │
+└─────────────────────────────────────────────────┘
+
+BOTONES DE ACCIÓN:
+[ADICIONAR] [MODIFICAR] [ELIMINAR] 
+[IMPRIMIR FICHA ADM.] [ALTA DE ADMISIÓN] 
+[IMPRIMIR INTERNADOS]" pero antes de crear la base de datos muestrame si  me deje entender con la logica de negocio por favor no codifiques nada aun solo muestrame la logica de negocio y si puedes hazlo graficamente tambien por favor, no olvides considerar los horarios de las enfermeras y que para crear paciente haya como dos fases una llenado basico de datos solo lo mas importante y si se interna en internacion llenaremos todo el formulario, asi no habra dobles datos guardados y solo necesitara completarse cuando pidan internacion, otro detalle de kardex de enfermeria que tenga estos datos "Esta imagen corresponde a un Kardex de Enfermería de la Policlínica Oruro. Para ayudarte a digitalizar o transcribir la información, he dividido los campos en tres secciones: Datos Generales, Medicación y Observaciones.
+
+Aquí tienes todos los campos listos para llenar:
+
+1. Información de Identificación (Encabezado)
+Paciente: Nombre completo del paciente.
+
+Edad: Edad actual (en el ejemplo dice 11 meses).
+
+Fecha de Ingreso: Fecha en la que el paciente fue admitido.
+
+Pieza: Número de habitación o cama.
+
+Médico: Nombre del doctor tratante.
+
+DX (Diagnóstico): Motivo clínico del ingreso.
+
+Dieta: Tipo de alimentación permitida.
+
+Alergia: Medicamentos o sustancias a las que el paciente es alérgico.
+
+Peso: (Ubicado en la esquina superior derecha, anotado a mano).
+
+2. Registro de Medicamentos (Tabla Principal)
+Para cada fila de la tabla, los campos son:
+
+Fecha: Día en que se indica o inicia el medicamento.
+
+Medicamento: Nombre del fármaco (ej. Cefotaxima, Metamizol).
+
+Dosis: Cantidad a administrar (en mg, ml, gr o puffs).
+
+Frec. (Frecuencia): Cada cuánto tiempo se aplica (ej. cada 6 horas, cada 8 horas o PRN - si es necesario).
+
+Hora: Horas específicas programadas para la administración.
+
+Vía: Método de administración (EV: Endovenosa, VA: Vía Aérea/Inhalatoria, etc.).
+
+D/C (Discontinuado): Fecha en la que se suspende el medicamento.
+
+3. Cuidados de Enfermería y Seguimiento
+Cuidado de Enfermería: Instrucciones específicas (ej. control de diuresis, fisioterapia respiratoria, vigilar signos vitales).
+
+Observaciones adicionales: Espacio para notas sobre cambios en el tratamiento o reacciones del paciente. (algunos ya tendrian que llenarse automaticamente)" pero antes de crear la base de datos dejame ver graficamente por favor si entendiste la logica de negocio y todo lo que tendria que cubrir por favor, y no olvidemos que tenemos que tener un control de los usuarios cuando entro cuando termino sesion y para habilitar y deshabilitar temporalmente a un usuario, y en emergencias tendriamos que tener para llenar estos espacios "esta bien vamos a proceder a crear la base de datos y dime porque creas cada parte "Reporte de seguridad:
+
+Intentos fallidos de acceso
+
+Sesiones anómalas
+
+Cambios de estado de usuarios" pero eso no lo haremos, sera muy complejo programar eso, recuerda que debemos basarnos en el antiguo sistema para llenar los datos, y en emergencias haremos esto "TABLAS BD_FINAL A USAR:
+• atenciones_emergencia (estructura expandida)
+• examenes_fisicos_emergencia (para segmentario)
+
+ENTREGABLES:
+✓ emergencias/consulta.php (formulario principal)
+✓ emergencias/examen_segmentario.php (acordeones dinámicos)
+✓ includes/emergencia_ui_functions.php (UI dinámica)
+
+INTERFAZ CONSULTA EMERGENCIA (4 columnas responsive):
+
+COLUMNA 1: DATOS CONSULTA (solo lectura)
+┌─────────────────────────┐
+│ No. Consulta: CON-00123 │
+│ Fecha: 15/01/2024      │
+│ Hora: 14:30            │
+│ Ficha: EMG-2024-001    │
+│ Edad: 35 años          │
+│ Sexo: Masculino        │
+│ Estado Civil: Soltero  │
+└─────────────────────────┘
+
+COLUMNA 2: ANAMNESIS
+┌─────────────────────────┐
+│ MOTIVO DE CONSULTA      │
+│ [textarea 5 líneas]     │
+│                         │
+│ ENFERMEDAD ACTUAL       │
+│ [textarea 8 líneas]     │
+└─────────────────────────┘
+
+COLUMNA 3: EXAMEN FÍSICO GENERAL
+┌─────────────────────────┐
+│ ESTADO GENERAL:         │
+│ ● Bueno ○ Regular       │
+│ ○ Malo ○ Muy Malo       │
+│                         │
+│ PIEL Y MUCOSAS:         │
+│ ☐ Hidratadas            │
+│ ☐ Deshidratadas         │
+│ ☐ Normocoloreadas       │
+│ ☐ Pálidas               │
+│ ☐ Ictéricas             │
+│ ☐ Cianóticas            │
+│                         │
+│ CONCIENCIA:             │
+│ ● Vigil ○ Conciente     │
+│ ○ Orientado             │
+│                         │
+│ SOPOR:                  │
+│ ○ Superficial           │
+│ ○ Mediano               │
+│ ● Profundo              │
+└─────────────────────────┘
+
+COLUMNA 4: SIGNOS VITALES CON ALERTAS
+┌─────────────────────────┐
+│ PA: [120/80] mmHg       │
+│ FC: [72] lpm            │
+│ FR: [16] rpm            │
+│ T°: [36.5] °C           │
+│ Glasgow: [/15] (auto)   │
+│   • Ocular: ▾ 4 (max)   │
+│   • Verbal: ▾ 5 (max)   │
+│   • Motora: ▾ 6 (max)   │
+│   TOTAL: 15/15          │
+│ SatO2: [98] %           │
+│ Peso: [70] kg           │
+│ Talla: [1.75] m         │
+└─────────────────────────┘
+
+[ALERTAS: Si FC > 100 → campo rojo, Si T° > 38 → campo naranja]
+
+BOTONES INFERIORES:
+[EXAMEN SEGMENTARIO] [DIAGNÓSTICO] [TRATAMIENTO] [INTERNAR] [ALTA]
+
+---
+
+EXAMEN FÍSICO SEGMENTARIO (ACORDEONES DINÁMICOS):
+▸ CABEZA Y CUELLO [▶] (cerrado por defecto)
+  Al abrir: [textarea para hallazgos]
+
+▸ CORAZÓN [▶] (cerrado)
+  Al abrir:
+  • Ritmo: ● Rítmicos ○ Arrítmicos
+  • Si Arrítmicos → aparece: Tipo: [_________]
+  • Intensidad: ○ Normofonéticos ○ Hiperfonéticos ○ Hipofonéticos
+  • Frecuencia: ○ Taquicárdicos ○ Bradicárdicos ○ Normales
+  • Soplos: ○ Sistólico ○ Diastólico
+  • Si hay soplo → aparece: Ubicado en foco: [_________]
+
+▸ PULMONES [▶] (cerrado)
+  Al abrir:
+  • Respiración: ○ Normal ○ Taquipneica ○ Bradipneica ○ Polipneica
+  • Auscultación: ☐ Murmullo Vesicular Conservado ☐ Roncus ☐ Estertores ☐ Sibilancias
+  • Presencia de Soplo: ○ Tubárico ○ Anfórico ○ Pleural ○ Cavitario
+
+▸ ABDOMEN [▶] (cerrado)
+  Al abrir:
+  • Palpación: ○ Blando ○ Depresible ○ Resistencia Muscular
+  • Sensibilidad: ○ No dolorosa ○ Dolorosa
+  • Hepatomegalia: [__] cm
+  • Esplenomegalia: [__] cm
+  • Puntos Ureterales: ▾ Superior/Inferior/Derecho/Izquierdo/Bilateral
+
+▸ EXTREMIDADES [▶] (cerrado)
+  Al abrir:
+  • SUPERIORES:
+    - Motilidad: ○ Conservada ○ Impotencia funcional parcial/total
+    - Sensibilidad: ○ Conservada ○ Hipoalgesia ○ Anestesia
+    - Pulsos: ○ Presentes ○ Ausentes
+    - Observaciones: [_______]
+  • INFERIORES: (mismos campos)
+
+DIAGNÓSTICO Y TRATAMIENTO:
+┌─────────────────────────┐
+│ DIAGNÓSTICO:            │
+│ [textarea 10 líneas]    │
+│                         │
+│ TRATAMIENTO:            │
+│ [textarea 15 líneas]    │
+│                         │
+│ DESTINO:                │
+│ ● ALTA ○ OBSERVACIÓN    │
+│ ○ HOSPITALIZACIÓN       │
+│ ○ DERIVACIÓN            │
+└─────────────────────────┘
+
+FLUJO EMERGENCIAS MEJORADO:
+1. Ver lista de fichas activas
+2. Seleccionar ficha → cargar datos recepción
+3. Llenar Motivo + Enfermedad Actual
+4. Examen Físico General (radio/checkboxes)
+5. Signos Vitales (con alertas automáticas)
+6. SI ES NECESARIO → abrir acordeones de Examen Segmentario
+7. Diagnóstico y Tratamiento
+8. Decidir destino:
+   • ALTA → completar y generar reporte
+   • HOSPITALIZACIÓN → crear admisión automática + asignar cama"" con toda esta logica de negocio creemos la base de datos por favor y no nos olvidemos que tenemos que tener para el post operatotio tambien y que las impresiones son importantes." tratemos en lo posible seguir este promt maestro "# **📋 PROMPT MAESTRO MODULARIZADO - SISTEMA HOSPITALARIO COMPLETO**
+
+## **🎯 ESTRATEGIA DE DESARROLLO POR ETAPAS**
+**"Construir como un hospital real: Primero los cimientos, luego cada piso"**
+
+## **🏗️ ETAPA 0: FUNDAMENTOS DEL SISTEMA (Semana 1)**
+
+### **MÓDULO 0.1: CONFIGURACIÓN INICIAL Y AUTENTICACIÓN**
+```php
+/* OBJETIVO: Sistema de login seguro con roles y base de datos funcionando */
+
+REQUISITOS:
+1. Conexión a BD_FINAL (MySQL)
+2. Sistema de login con encriptación bcrypt
+3. 7 roles definidos: ADMIN, RECEPCION, MEDICO, ENFERMERIA, EMERGENCIA, FARMACIA, CAJA
+4. Sesiones seguras con timeout
+5. Layout base con sidebar responsivo
+
+ENTREGABLES:
+✓ login.php (formulario con validación)
+✓ auth.php (procesar login/logout)
+✓ session.php (control de sesiones)
+✓ database.php (conexión única)
+✓ header.php / sidebar.php / footer.php (plantillas)
+✓ dashboard.php (vista inicial según rol)
+
+DATOS DE PRUEBA NECESARIOS:
+- Insertar rol inicial (ADMIN)
+- Insertar persona de administrador
+- Insertar empleado administrador (usuario: admin, pass: admin123)
+
+PRUEBAS:
+✅ Intentar login con credenciales incorrectas
+✅ Login exitoso redirige a dashboard según rol
+✅ Session expira después de 30 minutos
+✅ No se puede acceder a páginas sin login
+✅ Sidebar muestra opciones según rol
+```
+
+### **MÓDULO 0.2: CONFIGURACIÓN HOSPITALARIA (ADMIN)**
+```php
+/* OBJETIVO: Configurar datos maestros antes de atender pacientes */
+
+REQUISITOS:
+1. CRUD de Instituciones/Empresas (seguros)
+2. CRUD de Unidades/Servicios hospitalarios
+3. CRUD de Pabellones/Salas/Camas
+4. CRUD de Tipos de Medicamentos/Marcas
+5. Sistema de temas (4 temas + claro/oscuro)
+
+TABLAS BD_FINAL A USAR:
+• institucion (seguros/empresas)
+• pabellon, sala, cama
+• tipo, marca (para medicamentos)
+• dashboard_config (temas)
+
+ENTREGABLES:
+✓ admin/instituciones.php (CRUD)
+✓ admin/salas.php (gestión de camas con estados)
+✓ admin/medicamentos_maestros.php (tipos y marcas)
+✓ admin/configuracion.php (temas del sistema)
+✓ admin/usuarios.php (CRUD de empleados)
+
+FLUJO ADMIN:
+1. Crear empresas/seguros (ej: SEGURO PÚBLICO, CLÍNICA SANTA MARÍA)
+2. Crear pabellones (ej: PABELLÓN A, PABELLÓN B)
+3. Crear salas dentro de pabellones (ej: HABITACIÓN 101, 102)
+4. Crear camas dentro de salas (ej: CAMA 1, CAMA 2)
+5. Crear tipos de medicamentos (Antibiótico, Analgésico, etc.)
+6. Crear marcas (Genérico, Bayer, Pfizer)
+7. Crear usuarios para cada rol
+
+PRUEBAS:
+✅ Ver lista de instituciones creadas
+✅ Asignar camas a salas correctamente
+✅ Estado de cama cambia (DISPONIBLE/OCUPADA/MANTENIMIENTO)
+✅ Temas aplican correctamente a toda la aplicación
+```
+
+## **👥 ETAPA 1: RECEPCIÓN Y REGISTRO (Semana 2)**
+
+### **MÓDULO 1.1: REGISTRO DE PERSONAS/PACIENTES**
+```php
+/* OBJETIVO: Sistema flexible de registro de pacientes (2 modalidades) */
+
+REQUISITOS:
+1. Modalidad RÁPIDA: Solo CI, nombres, celular 
+2. Modalidad COMPLETA: Todos los datos (formulario inteligente)
+3. Campo "apellido_casada" solo si estado_civil es CASADO/VIUDO
+4. Generar código_paciente automático (ej: PAC-2024-001)
+5. Flag "completado" para registro básico
+
+TABLAS BD_FINAL A USAR:
+• persona (datos demográficos)
+• paciente (datos médicos + flag tipo_registro)
+
+ENTREGABLES:
+✓ recepcion/registro_rapido.php (formulario minimalista)
+✓ recepcion/registro_completo.php (formulario completo)
+✓ recepcion/buscar_paciente.php (búsqueda con filtros)
+✓ recepcion/completar_registro.php (para pacientes básicos)
+✓ includes/paciente_functions.php (funciones comunes)
+
+CAMPOS FORMULARIO COMPLETO (Grid 3 columnas desktop):
+FORMULARIO ADMISIÓN (Según imagen referencial):
+
+SECCIÓN 1: INFORMACIÓN DEL PACIENTE
+┌─────────────────────────────────────────────────┐
+│ Número de Historia: [HCE-2024-00123] (auto)     │
+│ Nombre: [JUAN PÉREZ GÓMEZ] (auto desde reg.)   │
+│ Apellido Paterno: [PÉREZ]         	         │
+│ Apellido Materno: [GÓMEZ]   		         │
+│ Fecha Nacimiento: [15/05/1988] (auto)          │
+│ Edad: [35 años] (auto-calculado)               │
+│ Sexo: [Masculino] (auto)                       │
+   Estado Civil: [▾ Seleccionar...] (dropdown estado civil) 
+│ Apellido Casada: [ GÓMEZ]  (opcional solo si se selecciono casada)          		 │
+│ Profesión: [Ingeniero] (auto desde registro)   │
+└─────────────────────────────────────────────────┘
+
+SECCIÓN 2: DETALLES DE INTERNACIÓN
+┌─────────────────────────────────────────────────┐
+│ Fecha de Ingreso: [15/01/2024] [CALENDARIO]     │
+│ Hora de Ingreso: [14:30] [RELOL]               │
+│ Fecha de Alta: [__/__/____] (inicial vacío)    │
+│ Hora de Alta: [__:__] (inicial vacío)          │
+│ Sala: [▾ Seleccionar...] y también la opción de escoger de       │
+│ Dirección: [Calle 123, Zona Central] (auto)    │
+│ Teléfono: [70000000] (auto desde registro)     │
+└─────────────────────────────────────────────────┘
+
+SECCIÓN 3: ENTIDADES Y PERSONAL
+┌─────────────────────────────────────────────────┐
+│ Institución/Empresa: [▾ SEGURO PÚBLICO]        │
+│ Médico: [▾ Dr. Carlos López] (dropdown médicos) con opcion a buscar por medico que haya un campo para buscar por nombre│
+│ Especialidad: [Cirugía General] (auto desde médico)│
+└─────────────────────────────────────────────────┘
+
+SECCIÓN 4: INFORMACIÓN DE FAMILIARES/RESPONSABLES
+┌─────────────────────────────────────────────────┐
+│ Nombre del Familiar/Responsable: [__________] * │
+│ Parentesco: [▾ PADRE] *                         │
+│ Dirección: [_________________________] *        │
+│ Teléfono: [__________] *                        │
+│                                                 │
+│ ☐ Menor de Edad (activar campos padres)        │
+│   • Nombre del Padre: [_________________]       │
+│   • Nombre de la Madre: [_______________]       │
+└─────────────────────────────────────────────────┘
+
+SECCIÓN 5: DATOS ADMINISTRATIVOS
+┌─────────────────────────────────────────────────┐
+│ Enfermera de Turno: [María López] con opcion a buscar por medico que haya un campo para buscar por nombre│
+│ Encargado: [Ana Martínez] (usuario actual)      │
+│ Fecha de Registro: [15/01/2024 14:35] (auto)    │
+└─────────────────────────────────────────────────┘
+
+BOTONES DE ACCIÓN:
+[ADICIONAR] [MODIFICAR] [ELIMINAR] 
+[IMPRIMIR FICHA ADM.] [ALTA DE ADMISIÓN] 
+[IMPRIMIR INTERNADOS]
+
+FLUJO RECEPCIÓN:
+1. Opción: "Registro Rápido" (para emergencias/citas urgentes)
+2. Opción: "Registro Completo" (paciente programado)
+3. Opción: "Completar Registro" (buscar paciente básico y añadir datos faltantes)
+4. Generar PDF de registro (con espacio para firma)
+
+PRUEBAS:
+✅ Registro rápido guarda con tipo_registro='BASICO' y completado=FALSE
+✅ Registro completo guarda con tipo_registro='COMPLETO' y completado=TRUE
+✅ Apellido casada solo visible si estado_civil in ['CASADO', 'VIUDO']
+✅ Búsqueda encuentra pacientes por CI, nombres, apellidos
+✅ Código paciente único generado automáticamente
+```
+
+### **MÓDULO 1.2: SISTEMA DE CITAS MÉDICAS**
+```php
+/* OBJETIVO: Agenda médica con horarios configurables */
+
+REQUISITOS:
+1. Médicos pueden configurar su horario (opcional)
+2. Por defecto, todo el horario disponible para recepción
+3. Reserva con datos mínimos (nombre + celular) sin paciente registrado
+4. Estado de citas: PENDIENTE, CONFIRMADA, ATENDIDA, CANCELADA, NO_ASISTIO
+5. Recordatorio visual en dashboard
+
+TABLAS BD_FINAL A USAR:
+• horarios_medico (configuración por médico)
+• citas_medicas (agendamientos)
+• empleado (médicos activos)
+
+ENTREGABLES:
+✓ recepcion/agenda_medicos.php (vista de disponibilidad)
+✓ recepcion/nueva_cita.php (formulario de reserva)
+✓ recepcion/mis_citas.php (lista y gestión)
+✓ medico/mi_horario.php (configuración opcional)
+✓ includes/calendario_functions.php (funciones de agenda)
+
+FLUJO CITAS:
+1. Recepcionista selecciona médico
+2. Sistema muestra horarios disponibles (según configuración médico)
+3. Si paciente existe: seleccionar de lista
+4. Si paciente no existe: ingresar nombre + celular (datos_basicos JSON)
+5. Confirmar cita y mostrar código
+6. Enviar a dashboard médico para confirmación
+
+VISTA AGENDA (tipo calendario):
+LUNES   | MARTES  | MIERCOLES | JUEVES  | VIERNES | SABADO
+8:00-8:30 [ ]     [ ]       [ ]       [ ]      [ ]      [CERRADO]
+8:30-9:00 [X]     [ ]       [X]       [ ]      [ ]      [CERRADO]
+9:00-9:30 [ ]     [X]       [ ]       [X]      [ ]      [CERRADO]
+
+PRUEBAS:
+✅ Médico configura su horario (ej: Lunes 8:00-12:00, Miércoles 14:00-18:00)
+✅ Recepción ve horario configurado o completo por defecto
+✅ Reserva con paciente existente vincula correctamente
+✅ Reserva sin paciente guarda en datos_basicos JSON
+✅ Estado cambia correctamente (PENDIENTE → CONFIRMADA → ATENDIDA)
+```
+
+### **MÓDULO 1.3: PASE A EMERGENCIAS (TRIAGE BÁSICO)**
+```php
+/* OBJETIVO: Envío rápido a emergencias con datos mínimos */
+
+REQUISITOS:
+1. Desde recepción, botón "Pase a Emergencias"
+2. Si paciente existe: seleccionar de lista
+3. Si paciente no existe: registro rápido (CI + nombres + celular)
+4. Asignar prioridad TRIAGE (ROJO/NARANJA/AMARILLO/VERDE/AZUL)
+5. Notificación automática a módulo de emergencias
+
+TABLAS BD_FINAL A USAR:
+• fichas_emergencia (creación inicial)
+• paciente (si ya existe)
+
+ENTREGABLES:
+✓ recepcion/pase_emergencia.php (formulario simple)
+✓ recepcion/emergencias_activas.php (lista de espera)
+✓ includes/triage_functions.php (lógica de prioridad)
+
+FORMULARIO PASE EMERGENCIA:
+[ ] Paciente Existente (búsqueda rápida)
+[ ] Nuevo Paciente
+  ├─ CI: _________
+  ├─ Nombres: _________
+  └─ Celular: _________
+[ ] Motivo breve: _________________
+[ ] Prioridad: ● ROJO ● NARANJA ● AMARILLO ● VERDE ● AZUL
+[ENVIAR A EMERGENCIAS]
+
+FLUJO:
+1. Recepcionista detecta emergencia
+2. Registro mínimo (1-2 minutos máximo)
+3. Asigna prioridad según gravedad aparente
+4. Sistema crea ficha_emergencia con estado='ESPERA'
+5. Módulo emergencias recibe notificación
+
+PRUEBAS:
+✅ Creación de ficha en menos de 2 minutos
+✅ Prioridad asignada correctamente
+✅ Emergencias ve la ficha en lista de espera
+✅ Notificación visual en dashboard emergencias
+```
+
+## **🏥 ETAPA 2: ATENCIÓN MÉDICA (Semana 3)**
+
+### **MÓDULO 2.1: EMERGENCIAS COMPLETO**
+```php
+/* OBJETIVO: Sistema completo de triage y atención de emergencias */
+
+REQUISITOS:
+1. Lista de emergencias por prioridad (ROJO primero)
+2. Formulario completo de atención de emergencia
+3. Examen físico segmentado (activar solo lo necesario)
+4. Diagnóstico y tratamiento inicial
+5. Destino: ALTA, OBSERVACIÓN, HOSPITALIZACIÓN, DERIVACIÓN
+
+TABLAS BD_FINAL A USAR:
+• fichas_emergencia
+• atenciones_emergencia
+• examenes_fisicos_emergencia
+
+ENTREGABLES:
+✓ emergencias/lista_triage.php (tabla priorizada)
+✓ emergencias/atender.php (formulario completo)
+✓ emergencias/historial.php (historial por paciente)
+✓ includes/emergencia_functions.php
+
+/* OBJETIVO: Sistema de emergencias con UI tipo antiguo pero mejorado */
+
+REQUISITOS:
+1. Cabecera con datos de consulta (No. Consulta, Fecha, Hora, Ficha, Edad, Sexo, Estado Civil)
+2. Motivo de Consulta (textarea grande)
+3. Enfermedad Actual (textarea grande)
+4. Examen Físico General con radio buttons/checkboxes
+5. Signos Vitales con alertas automáticas
+6. Examen Físico Segmentario DINÁMICO (acordeones)
+7. Diagnóstico y Tratamiento
+8. Opción de pasar a Internación directamente
+
+TABLAS BD_FINAL A USAR:
+• atenciones_emergencia (estructura expandida)
+• examenes_fisicos_emergencia (para segmentario)
+
+ENTREGABLES:
+✓ emergencias/consulta.php (formulario principal)
+✓ emergencias/examen_segmentario.php (acordeones dinámicos)
+✓ includes/emergencia_ui_functions.php (UI dinámica)
+
+INTERFAZ CONSULTA EMERGENCIA (4 columnas responsive):
+
+COLUMNA 1: DATOS CONSULTA (solo lectura)
+┌─────────────────────────┐
+│ No. Consulta: CON-00123 │
+│ Fecha: 15/01/2024      │
+│ Hora: 14:30            │
+│ Ficha: EMG-2024-001    │
+│ Edad: 35 años          │
+│ Sexo: Masculino        │
+│ Estado Civil: Soltero  │
+└─────────────────────────┘
+
+COLUMNA 2: ANAMNESIS
+┌─────────────────────────┐
+│ MOTIVO DE CONSULTA      │
+│ [textarea 5 líneas]     │
+│                         │
+│ ENFERMEDAD ACTUAL       │
+│ [textarea 8 líneas]     │
+└─────────────────────────┘
+
+COLUMNA 3: EXAMEN FÍSICO GENERAL
+┌─────────────────────────┐
+│ ESTADO GENERAL:         │
+│ ● Bueno ○ Regular       │
+│ ○ Malo ○ Muy Malo       │
+│                         │
+│ PIEL Y MUCOSAS:         │
+│ ☐ Hidratadas            │
+│ ☐ Deshidratadas         │
+│ ☐ Normocoloreadas       │
+│ ☐ Pálidas               │
+│ ☐ Ictéricas             │
+│ ☐ Cianóticas            │
+│                         │
+│ CONCIENCIA:             │
+│ ● Vigil ○ Conciente     │
+│ ○ Orientado             │
+│                         │
+│ SOPOR:                  │
+│ ○ Superficial           │
+│ ○ Mediano               │
+│ ● Profundo              │
+└─────────────────────────┘
+
+COLUMNA 4: SIGNOS VITALES CON ALERTAS
+┌─────────────────────────┐
+│ PA: [120/80] mmHg       │
+│ FC: [72] lpm            │
+│ FR: [16] rpm            │
+│ T°: [36.5] °C           │
+│ Glasgow: [/15] (auto)   │
+│   • Ocular: ▾ 4 (max)   │
+│   • Verbal: ▾ 5 (max)   │
+│   • Motora: ▾ 6 (max)   │
+│   TOTAL: 15/15          │
+│ SatO2: [98] %           │
+│ Peso: [70] kg           │
+│ Talla: [1.75] m         │
+└─────────────────────────┘
+
+[ALERTAS: Si FC > 100 → campo rojo, Si T° > 38 → campo naranja]
+
+BOTONES INFERIORES:
+[EXAMEN SEGMENTARIO] [DIAGNÓSTICO] [TRATAMIENTO] [INTERNAR] [ALTA]
+
+---
+
+EXAMEN FÍSICO SEGMENTARIO (ACORDEONES DINÁMICOS):
+▸ CABEZA Y CUELLO [▶] (cerrado por defecto)
+  Al abrir: [textarea para hallazgos]
+
+▸ CORAZÓN [▶] (cerrado)
+  Al abrir:
+  • Ritmo: ● Rítmicos ○ Arrítmicos
+  • Si Arrítmicos → aparece: Tipo: [_________]
+  • Intensidad: ○ Normofonéticos ○ Hiperfonéticos ○ Hipofonéticos
+  • Frecuencia: ○ Taquicárdicos ○ Bradicárdicos ○ Normales
+  • Soplos: ○ Sistólico ○ Diastólico
+  • Si hay soplo → aparece: Ubicado en foco: [_________]
+
+▸ PULMONES [▶] (cerrado)
+  Al abrir:
+  • Respiración: ○ Normal ○ Taquipneica ○ Bradipneica ○ Polipneica
+  • Auscultación: ☐ Murmullo Vesicular Conservado ☐ Roncus ☐ Estertores ☐ Sibilancias
+  • Presencia de Soplo: ○ Tubárico ○ Anfórico ○ Pleural ○ Cavitario
+
+▸ ABDOMEN [▶] (cerrado)
+  Al abrir:
+  • Palpación: ○ Blando ○ Depresible ○ Resistencia Muscular
+  • Sensibilidad: ○ No dolorosa ○ Dolorosa
+  • Hepatomegalia: [__] cm
+  • Esplenomegalia: [__] cm
+  • Puntos Ureterales: ▾ Superior/Inferior/Derecho/Izquierdo/Bilateral
+
+▸ EXTREMIDADES [▶] (cerrado)
+  Al abrir:
+  • SUPERIORES:
+    - Motilidad: ○ Conservada ○ Impotencia funcional parcial/total
+    - Sensibilidad: ○ Conservada ○ Hipoalgesia ○ Anestesia
+    - Pulsos: ○ Presentes ○ Ausentes
+    - Observaciones: [_______]
+  • INFERIORES: (mismos campos)
+
+DIAGNÓSTICO Y TRATAMIENTO:
+┌─────────────────────────┐
+│ DIAGNÓSTICO:            │
+│ [textarea 10 líneas]    │
+│                         │
+│ TRATAMIENTO:            │
+│ [textarea 15 líneas]    │
+│                         │
+│ DESTINO:                │
+│ ● ALTA ○ OBSERVACIÓN    │
+│ ○ HOSPITALIZACIÓN       │
+│ ○ DERIVACIÓN            │
+└─────────────────────────┘
+
+FLUJO EMERGENCIAS MEJORADO:
+1. Ver lista de fichas activas
+2. Seleccionar ficha → cargar datos recepción
+3. Llenar Motivo + Enfermedad Actual
+4. Examen Físico General (radio/checkboxes)
+5. Signos Vitales (con alertas automáticas)
+6. SI ES NECESARIO → abrir acordeones de Examen Segmentario
+7. Diagnóstico y Tratamiento
+8. Decidir destino:
+   • ALTA → completar y generar reporte
+   • HOSPITALIZACIÓN → crear admisión automática + asignar cama
+   • OBSERVACIÓN → pasar a área de observación
+
+PRUEBAS:
+✅ Alertas automáticas en signos vitales anormales
+✅ Acordeones solo muestran lo necesario
+✅ Lógica condicional (si Arrítmicos → mostrar tipo)
+✅ Glasgow calcula automáticamente
+✅ Hospitalización crea admisión automática
+✅ Reporte generado con todos los datos
+
+SECCIÓN 5: COMPLETAR REGISTRO (opcional)
+[Botón] "Completar registro del paciente" (llena datos faltantes)
+
+
+FLUJO EMERGENCIAS:
+1. Ver lista priorizada (ROJO → AZUL)
+2. Seleccionar paciente, ver datos recepción
+3. Llenar signos vitales
+4. Examen físico (general + segmentado según necesidad)
+5. Diagnóstico y tratamiento
+6. Definir destino
+7. Opcional: Completar registro paciente
+8. Si HOSPITALIZACIÓN: crear admisión automática (trigger)
+
+PRUEBAS:
+✅ Lista ordenada por prioridad correctamente
+✅ Examen segmentado solo muestra lo activado
+✅ Destino HOSPITALIZACIÓN crea admisión automática
+✅ Datos se guardan en todas las tablas relacionadas
+```
+
+### **MÓDULO 2.2: ADMISIÓN E INTERNACIÓN**
+```php
+/* OBJETIVO: Formalizar ingreso hospitalario con asignación de cama */
+
+REQUISITOS:
+1. Crear admisión formal (desde emergencias o directo)
+2. Asignar cama disponible automáticamente o manual
+3. Registrar datos de contacto familiar
+4. Definir tipo de admisión y urgencia
+5. Vinculación con institución/seguro
+
+TABLAS BD_FINAL A USAR:
+• admision
+• asignacion_cama
+• familia_responsable
+• institucion
+
+ENTREGABLES:
+✓ medico/admision_nueva.php (crear admisión)
+✓ medico/asignar_cama.php (gestor de camas)
+✓ medico/familiares.php (registro contactos)
+✓ includes/admision_functions.php
+
+FORMULARIO ADMISIÓN:
+• Origen: ○ Emergencia ○ Consulta ○ Directo ○ Traslado
+• Tipo: ○ ELECTIVA ○ URGENTE ○ EMERGENCIA
+• Institución: [Select de empresas/seguros]
+• Contacto Emergencia: [Nombre] [Teléfono] [Parentesco]
+• Si es menor: [Nombre Padre] [Nombre Madre]
+• Diagnóstico Ingreso: [textarea]
+• Observaciones: [textarea]
+
+SISTEMA ASIGNACIÓN CAMA:
+Vista de camas disponibles por pabellón/sala
+┌─────────────────────────────────────┐
+│ PABELLÓN A - HABITACIÓN 101         │
+│ ┌───┐ ┌───┐ ┌───┐ ┌───┐            │
+│ │1 D│ │2 D│ │3 O│ │4 D│            │
+│ └───┘ └───┘ └───┘ └───┘            │
+│ D=Disponible O=Ocupada M=Mantenim. │
+└─────────────────────────────────────┘
+[ASIGNAR CAMA 1] [ASIGNAR CAMA 2] [ASIGNAR CAMA 4]
+
+FLUJO:
+1. Desde emergencia o consulta, crear admisión
+2. Sistema sugiere camas disponibles
+3. Médico/asistente asigna cama
+4. Estado de cama cambia a OCUPADA
+5. Se registran familiares/contactos
+6. Se vincula institución para facturación
+
+PRUEBAS:
+✅ Admisión creada correctamente
+✅ Cama asignada cambia estado a OCUPADA
+✅ Familiar registrado vinculado a admisión
+✅ Institución asignada correctamente
+✅ Si origen=EMERGENCIA, vincula con ficha_emergencia
+```
+
+### **MÓDULO 2.3: INTERROGATORIO MÉDICO (vs Emergencias)**
+```php
+/* OBJETIVO: Interrogatorio completo para pacientes hospitalizados */
+esta opción será opcional si el medico lo requiere priorizaremos que tenga este estilo primero "/* OBJETIVO: Interrogatorio hospitalario manteniendo UI familiar */
+
+REQUISITOS:
+1. Mantener inputs: Peso, Estatura, Temperatura (Axial/Rectal), Pulso, PA, FC, FR
+2. Diagnóstico de ingreso (textarea)
+3. "Interrogatorio detalle" a la derecha (Anamnesis grande)
+4. Integrar con BD_FINAL pero mantener layout familiar
+
+TABLAS BD_FINAL A USAR:
+• interrogatorio (tabla específica)
+• interrogatoriodetalle (para anamnesis)
+
+ENTREGABLES:
+✓ medico/interrogatorio.php (diseño 2 columnas)
+✓ medico/anamnesis_detalle.php (textarea grande derecha)
+✓ includes/interrogatorio_functions.php
+
+INTERFAZ INTERROGATORIO (2 columnas como antiguo sistema):
+
+COLUMNA IZQUIERDA: SIGNOS VITALES Y DIAGNÓSTICO
+┌─────────────────────────┐
+│ PESO: [70] kg           │
+│ ESTATURA: [1.75] m      │
+│ TEMPERATURA:            │
+│   Axial: [36.5] °C      │
+│   Rectal: [___] °C      │
+│ PULSO: [72] lpm         │
+│ PRESIÓN ARTERIAL:       │
+│   [120]/[80] mmHg       │
+│ FRECUENCIA CARDÍACA:    │
+│   [72] lpm              │
+│ FRECUENCIA RESPIRATORIA:│
+│   [16] rpm              │
+│                         │
+│ DIAGNÓSTICO DE INGRESO: │
+│ [textarea 8 líneas]     │
+└─────────────────────────┘
+
+COLUMNA DERECHA: INTERROGATORIO DETALLE (ANAMNESIS)
+┌─────────────────────────┐
+│ INTERROGATORIO DETALLE  │
+│ [textarea 25 líneas]    │
+│                         │
+│ (Para anamnesis         │
+│ completa por sistemas)  │
+│                         │
+│ [GUARDAR] [LIMPIAR]     │
+└─────────────────────────┘
+
+BOTÓN ADICIONAL:
+[EXAMEN DE ESPECIALIDAD] → Solo si el médico necesita profundizar
+
+FLUJO:
+1. Médico selecciona paciente internado
+2. Llena signos vitales (layout familiar)
+3. Diagnóstico de ingreso
+4. Anamnesis detallada en columna derecha
+5. Si necesita → botón para "Examen de Especialidad"
+6. Guardar y generar PDF
+
+PRUEBAS:
+✅ Layout familiar (2 columnas) funciona
+✅ Anamnesis guarda en tabla detalle
+✅ Botón para examen especialidad opcional
+✅ PDF mantiene formato de 2 columnas"
+
+y para el examen de especialidad de igual manera primero mostraremos el anterior formato "/* OBJETIVO: Examen especializado opcional después del interrogatorio */
+
+REQUISITOS:
+1. SOLO SE HABILITA si médico hace clic en botón "Examen de Especialidad"
+2. Tabla cronológica de exámenes anteriores a la izquierda
+3. 4 textareas libres: Antecedentes, Anamnesis, Examen Físico, Diagnóstico
+4. Integración opcional - no todos los pacientes lo necesitan
+
+TABLAS BD_FINAL A USAR:
+• examen (tabla específica, diferente a emergencias)
+• empleado (médico especialista)
+
+ENTREGABLES:
+✓ medico/examen_especialidad.php (solo si se habilita)
+✓ medico/historial_examenes.php (tabla izquierda)
+✓ includes/examen_functions.php
+
+INTERFAZ EXAMEN ESPECIALIDAD (aparece solo si se solicita):
+
+TABLA IZQUIERDA: HISTORIAL DE EXÁMENES
+┌─────────────────────────────────────┐
+│ FECHA       MÉDICO          ACCIÓN  │
+├─────────────────────────────────────┤
+│ 10/01/2024 Dr. López        [VER]   │
+│ 05/01/2024 Dra. Martínez    [VER]   │
+│ [NUEVO EXAMEN]                     │
+└─────────────────────────────────────┘
+
+FORMULARIO DERECHO: (solo si "NUEVO EXAMEN")
+┌─────────────────────────────────────┐
+│ ANTECEDENTES IMPORTANTES:           │
+│ [textarea 8 líneas]                 │
+│                                     │
+│ ANAMNESIS DE ESPECIALIDAD:          │
+│ [textarea 10 líneas]                │
+│                                     │
+│ EXAMEN FÍSICO DE ESPECIALIDAD:      │
+│ [textarea 15 líneas]                │
+│                                     │
+│ DIAGNÓSTICO DE ESPECIALIDAD:        │
+│ [textarea 8 líneas]                 │
+│                                     │
+│ [GUARDAR] [CANCELAR]                │
+└─────────────────────────────────────┘
+
+FLUJO OPCIONAL:
+1. Desde interrogatorio, médico hace clic "Examen de Especialidad"
+2. Aparece ventana/modal con historial + formulario nuevo
+3. Si es necesario, llena los 4 textareas
+4. Guarda como examen especializado
+5. Vuelve a interrogatorio principal
+
+PRUEBAS:
+✅ Solo aparece si médico lo solicita
+✅ Historial muestra exámenes anteriores
+✅ Guarda correctamente como examen especializado
+✅ No es requerido para todos los pacientes" y si el medico desea puede habilitar el mas completo :
+REQUISITOS:
+1. Diferente al interrogatorio de emergencias (más detallado)
+2. Signos vitales completos
+3. Diagnóstico de ingreso
+4. Examen físico general detallado
+5. Sistema de anamnesis por sistemas
+
+TABLAS BD_FINAL A USAR:
+• interrogatorio (tabla específica, NO atenciones_emergencia)
+• interrogatoriodetalle (para anamnesis)
+
+ENTREGABLES:
+✓ medico/interrogatorio.php (formulario completo)
+✓ medico/historial_interrogatorio.php (ver anteriores)
+✓ includes/interrogatorio_functions.php
+
+FORMULARIO INTERROGATORIO (COMPLETO vs EMERGENCIA):
+
+PARTE 1: IDENTIFICACIÓN (igual)
+• Paciente: [Nombre automático]
+• Fecha: [Hoy automático]
+• Médico: [Usuario actual]
+
+PARTE 2: SIGNOS VITALES (MÁS COMPLETO que emergencias)
+• Peso: ______ kg  • Estatura: ______ m  • IMC: ______ (auto)
+• Temperatura: Axial: ___°C  Rectal: ___°C
+• Presión Arterial: ___/___ mmHg
+• Frecuencia Cardíaca: ___ lpm
+• Frecuencia Respiratoria: ___ rpm
+• Pulso: ___ lpm  • Saturación O2: ___%
+
+PARTE 3: DIAGNÓSTICO
+• Diagnóstico Presuntivo: [textarea - REQUERIDO]
+• Diagnóstico Definitivo: [textarea]
+
+PARTE 4: EXAMEN FÍSICO GENERAL (DETALLADO)
+• Estado General: ○ Bueno ○ Regular ○ Malo
+• Conciencia: ○ Lúcido ○ Somnoliento ○ Estuporoso ○ Comatoso
+• Piel/Mucosas: [checkbox] Hidratada □ Deshidratada □ Normocolorada □ Pálida □ Ictérica □ Cianótica
+• Otros hallazgos: [textarea]
+
+PARTE 5: ANAMNESIS POR SISTEMAS (ACORDEÓN)
+▸ Sistema Respiratorio: [textarea]
+▸ Sistema Cardiovascular: [textarea]
+▸ Sistema Digestivo: [textarea]
+▸ Sistema Urinario: [textarea]
+▸ Sistema Nervioso: [textarea]
+▸ Antecedentes Personales: [textarea]
+▸ Antecedentes Familiares: [textarea]
+
+FLUJO:
+1. Seleccionar paciente admitido
+2. Llenar signos vitales (más completos que emergencia)
+3. Registrar diagnósticos
+4. Examen físico detallado
+5. Anamnesis por sistemas (acordeón)
+6. Guardar y generar PDF para firma
+
+PRUEBAS:
+✅ Diferencia clara entre interrogatorio emergencia vs hospitalario
+✅ Todos los signos vitales se guardan
+✅ Anamnesis por sistemas guarda en tabla detalle
+✅ PDF generado con formato profesional
+```
+
+## **💊 ETAPA 3: TRATAMIENTO Y SEGUIMIENTO (Semana 4)**
+
+### **MÓDULO 3.1: ÓRDENES MÉDICAS Y KARDEX**
+```php
+/* OBJETIVO: Sistema de prescripciones y ejecución por enfermería */
+
+REQUISITOS:
+1. Médico crea órdenes médicas con evolución
+2. Enfermería ve kardex con sistema de tarjetas
+3. Cada tarjeta individualmente habilitable
+4. Referencia a orden médica activa
+5. Control de administración de medicamentos
+
+TABLAS BD_FINAL A USAR:
+• orden_medica
+• kardex_de_enfermeria
+• tarjetas_enfermeria
+
+ENTREGABLES:
+✓ medico/ordenes_medicas.php (crear/ver)
+✓ enfermeria/kardex.php (sistema de tarjetas)
+✓ enfermeria/administrar_medicamentos.php
+✓ includes/kardex_functions.php
+
+SISTEMA DE TARJETAS ENFERMERÍA (UI Específica):
+
+ORDEN MÉDICA ACTIVA (arriba, no editable):
+• Fecha: 15/01/2024 • Médico: Dr. Juan Pérez
+• Evolución: "Paciente con mejoría, continuar tratamiento"
+• Instrucciones: "Paracetamol 500mg cada 8h por 5 días"
+
+FORMULARIO KARDEX (5 tarjetas base + botón agregar):
+┌─────────────────────────────────────┐
+│ TARJETA 1 (HABILITADA - borde verde)│
+│ Hora: [08:00]                       │
+│ Medicamento: [Paracetamol 500mg]    │
+│ Observaciones: [Tomó completo]      │
+│ ☑ Habilitada ●●●●●○○○○○             │
+│ [🗑️ Eliminar]                       │
+└─────────────────────────────────────┘
+
+┌─────────────────────────────────────┐
+│ TARJETA 2 (DESHABILITADA - gris)    │
+│ Hora: [16:00]                       │
+│ Medicamento: [__________________]    │
+│ Observaciones: [_________________]   │
+│ ☐ Habilitada ○○○○○○○○○○             │
+│ [🗑️ Eliminar]                       │
+└─────────────────────────────────────┘
+
+[+ AGREGAR TARJETA] [GUARDAR SOLO HABILITADAS]
+
+FLUJO:
+1. Médico crea orden médica con evolución + instrucciones
+2. Orden aparece en dashboard enfermería
+3. Enfermera abre kardex del paciente
+4. Ve orden médica de referencia (no editable)
+5. Llena tarjetas (solo las habilitadas se guardan)
+6. Sistema registra hora real de administración
+
+PRUEBAS:
+✅ Orden médica creada por médico
+✅ Enfermería ve orden en kardex (solo lectura)
+✅ Tarjetas se habilitan/deshabilitan individualmente
+✅ Solo tarjetas habilitadas se guardan en BD
+✅ Hora de administración registrada automáticamente
+```
+no olvidemos la orden medica modulo  "/* OBJETIVO: Órdenes médicas manteniendo tabla + 2 textareas grandes */
+
+REQUISITOS:
+1. Tabla de órdenes cronológicas (Fecha, Hora, Médico)
+2. 2 textareas grandes: "Evolución" y "Órdenes"
+3. Referencia a paciente actual
+4. Integración con kardex de enfermería
+
+TABLAS BD_FINAL A USAR:
+• orden_medica
+• ordenmedicadetalle (para las órdenes específicas)
+
+ENTREGABLES:
+✓ medico/orden_medica.php (tabla + 2 textareas)
+✓ medico/historial_ordenes.php
+✓ includes/orden_functions.php
+
+INTERFAZ ORDEN MÉDICA:
+
+TABLA SUPERIOR: HISTORIAL DE ÓRDENES
+┌─────────────────────────────────────────────────┐
+│ FECHA       HORA   MÉDICO                ACCIÓN │
+├─────────────────────────────────────────────────┤
+│ 15/01/2024 08:30  Dr. López             [VER]   │
+│ 14/01/2024 16:00  Dr. López             [VER]   │
+│ 14/01/2024 08:00  Dr. López             [VER]   │
+│ [NUEVA ORDEN]                                  │
+└─────────────────────────────────────────────────┘
+
+FORMULARIO (solo si "NUEVA ORDEN"):
+
+EVOLUCIÓN: (Progresión diaria del paciente)
+┌─────────────────────────────────────────────────┐
+│ [textarea 15 líneas - describe estado actual]   │
+│                                                 │
+│ Ej: "Paciente con mejoría del dolor abdominal,  │
+│ tolerando dieta líquida, afebril, signos vitales│
+│ estables. Continúa con antibioticoterapia."     │
+└─────────────────────────────────────────────────┘
+
+ÓRDENES: (Indicaciones terapéuticas específicas)
+┌─────────────────────────────────────────────────┐
+│ [textarea 20 líneas - medicamentos y cuidados]  │
+│                                                 │
+│ Ej: "1. Paracetamol 500mg cada 8h por 5 días    │
+│     2. Amoxicilina 500mg cada 12h por 7 días    │
+│     3. Curaciones de herida cada 24h            │
+│     4. Dieta blanda progresiva                 │
+│     5. Deambulación asistida 2 veces/día"       │
+└─────────────────────────────────────────────────┘
+
+[GUARDAR ORDEN] [ENVIAR A ENFERMERÍA]
+
+FLUJO:
+1. Médico ve historial de órdenes anteriores
+2. Clic en "NUEVA ORDEN" para el día actual
+3. Escribe Evolución (estado actual)
+4. Escribe Órdenes específicas (medicamentos, cuidados)
+5. Guarda y envía automáticamente a kardex de enfermería
+
+PRUEBAS:
+✅ Tabla muestra historial cronológico
+✅ 2 textareas separadas funcionan correctamente
+✅ Órdenes se envían a kardex automáticamente
+✅ Se puede ver órdenes anteriores"
+
+### **MÓDULO 3.2: FARMACIA COMPLETA**
+```php
+/* OBJETIVO: Gestión de inventario y dispensación de medicamentos */
+
+REQUISITOS:
+1. CRUD completo de medicamentos con lotes
+2. Control de stock y vencimientos
+3. Despacho de recetas médicas
+4. Venta directa a pacientes externos
+5. Alertas de stock mínimo y vencimiento
+
+TABLAS BD_FINAL A USAR:
+• medicamento
+• lote
+• recetas, recetas_detalle
+• dispensaciones
+• ventas_rapidas, detalle_venta_rapida
+
+ENTREGABLES:
+✓ farmacia/inventario.php (gestión stock)
+✓ farmacia/recetas_pendientes.php (despacho)
+✓ farmacia/venta_rapida.php (sin receta)
+✓ farmacia/reportes.php (movimientos, vencimientos)
+✓ includes/farmacia_functions.php
+
+FLUJO RECETA MÉDICA:
+1. Médico crea receta digital en orden médica
+2. Receta aparece en "Pendientes" de farmacia
+3. Farmacéutico selecciona lote específico
+4. Sistema resta del stock automáticamente
+5. Se suma al estado de cuenta del paciente
+6. Se genera comprobante de dispensación
+
+FLUJO VENTA RÁPIDA (para pacientes externos):
+1. Botón "Venta Rápida" en farmacia
+2. Datos mínimos: [CI/Nombre] [Teléfono (opcional)]
+3. Seleccionar medicamentos (máx 3-4 usuales)
+4. Sistema genera factura simple
+5. No se vincula a paciente interno
+
+DASHBOARD FARMACIA:
+• Alertas Stock Crítico: 3 medicamentos
+• Próximos a Vencer (30 días): 5 lotes
+• Recetas Pendientes: 7
+• Ventas Hoy: $1,250.50
+
+PRUEBAS:
+✅ Medicamento nuevo guarda con código único
+✅ Lote controla fecha vencimiento
+✅ Receta médica descuenta stock correctamente
+✅ Venta rápida no requiere paciente registrado
+✅ Alertas funcionan correctamente
+```
+
+### **MÓDULO 3.3: NOTAS DE ENFERMERÍA**
+```php
+/* OBJETIVO: Registro de observaciones y cuidados de enfermería */
+
+REQUISITOS:
+1. Formulario referenciado a orden médica
+2. Separación clara: Medicamentos vs Observaciones
+3. Historial cronológico por paciente
+4. Firma digital de enfermera
+5. Integración con estado del paciente
+
+TABLAS BD_FINAL A USAR:
+• notas_enfermeria
+• orden_medica (referencia)
+
+ENTREGABLES:
+✓ enfermeria/notas_nueva.php
+✓ enfermeria/historial_notas.php
+✓ includes/notas_functions.php
+
+FORMULARIO NOTAS DE ENFERMERÍA:
+
+REFERENCIA (no editable):
+• Orden Médica #45 - Dr. Juan Pérez
+• Fecha orden: 15/01/2024
+• Instrucción: "Monitorizar signos cada 4h"
+
+REGISTRO ACTUAL:
+• Fecha: [15/01/2024 automático]
+• Hora: [14:30 automático]
+• Enfermera/o: [María López automático]
+
+SECCIÓN TRATAMIENTOS APLICADOS:
+┌─────────────────────────────────────┐
+│ Medicamento/Tratamiento             │
+├─────────────────────────────────────┤
+│ 08:00 - Paracetamol 500mg vía oral │
+│ 12:00 - Curaciones herida quirúrgica│
+│       - Cambio de vendaje           │
+└─────────────────────────────────────┘
+
+SECCIÓN OBSERVACIONES:
+┌─────────────────────────────────────┐
+│ • Paciente consciente, orientado    │
+│ • Dolor abdominal 3/10              │
+│ • Tolerando dieta líquida           │
+│ • Familiares visitaron por la mañana│
+│ • Próxima evaluación: 18:00         │
+└─────────────────────────────────────┘
+
+FIRMA: ___________________ (Enfermera/o)
+
+FLUJO:
+1. Enfermera selecciona paciente
+2. Sistema muestra última orden médica activa
+3. Registra tratamientos aplicados en turno
+4. Anota observaciones del estado
+5. Guarda con fecha/hora automática
+6. Genera reporte imprimible por turno
+
+PRUEBAS:
+✅ Referencia a orden médica correcta
+✅ Fecha/hora automáticas
+✅ Historial muestra en orden cronológico
+✅ Reporte imprimible con formato formal
+```
+
+## **🔪 ETAPA 4: PROCEDIMIENTOS ESPECIALES (Semana 5)**
+
+### **MÓDULO 4.1: CIRUGÍA Y QUIRÓFANOS**
+```php
+/* OBJETIVO: Sistema completo de gestión quirúrgica */
+
+REQUISITOS:
+1. Solicitud de quirófano con agenda
+2. Consentimiento informado generado automáticamente
+3. Descripción detallada de la operación
+4. Control de intervencionistas (equipo quirúrgico)
+5. Informe postoperatorio
+
+TABLAS BD_FINAL A USAR:
+• quirofano
+• solicitud_quirofano
+• consentimiento
+• descripcion_operacion
+• informe_postoperatorio
+• intervencionistas
+
+ENTREGABLES:
+✓ medico/solicitar_cirugia.php (paso 1)
+✓ medico/consentimiento.php (paso 2)
+✓ medico/descripcion_operacion.php (paso 3)
+✓ medico/informe_postoperatorio.php (paso 4)
+✓ includes/cirugia_functions.php
+
+FLUJO CIRUGÍA (4 pasos):
+
+PASO 1: SOLICITUD QUIROFANO
+• Paciente: [Seleccionar de internados]
+• Procedimiento: [Apéndicectomía]
+• Urgencia: ○ Electiva ○ Urgente ○ Emergencia
+• Quirófano disponible: [Mostrar agenda]
+• Fecha propuesta: [Fecha] [Hora]
+• Equipo: Cirujano: [ ] Anestesista: [ ] Ayudante 1: [ ] Ayudante 2: [ ]
+
+PASO 2: CONSENTIMIENTO INFORMADO (AUTOGENERADO)
+[SE GENERA AUTOMÁTICAMENTE CON DATOS DEL PACIENTE Y PROCEDIMIENTO]
+• Nombre paciente: JUAN PÉREZ GÓMEZ
+• Procedimiento: APÉNDICECTOMÍA
+• Riesgos: Infección, sangrado, complicaciones anestésicas
+• Beneficios: Resolución de apendicitis aguda
+• Firmas: ___________________ (Paciente)
+            ___________________ (Testigo 1)
+            ___________________ (Testigo 2)
+
+PASO 3: DESCRIPCIÓN OPERACIÓN
+• Diagnóstico Preoperatorio: [Apéndicitis aguda]
+• Operación realizada: [Apéndicectomía abierta]
+• Hallazgos: [Apéndice congestivo, sin perforación]
+• Procedimientos: [Apendicectomía, lavado cavidad]
+• Tiempos: Inicio: [08:30] Fin: [09:45]
+
+PASO 4: INFORME POSTOPERATORIO (24h después)
+• Estado general: ○ Bueno ○ Regular ○ Malo
+• Signos vitales: TA: ___/___ FC: ___ Temp: ___
+• Dolor: Escala 0-10: [4]
+• Herida: ○ Normal ○ Hematoma ○ Infección
+• Complicaciones: [Ninguna]
+
+PRUEBAS:
+✅ Agenda de quirófanos muestra disponibilidad real
+✅ Consentimiento se genera con datos reales
+✅ Descripción operación guarda todos los tiempos
+✅ Informe postoperatorio se puede llenar después
+✅ Todo se vincula correctamente
+```
+
+### **MÓDULO 4.2: EPICRISIS Y ALTA MÉDICA**
+```php
+/* OBJETIVO: Resumen final de la hospitalización para el alta */
+
+REQUISITOS:
+1. Resumen cronológico de la atención
+2. Diagnóstico comparativo (ingreso vs egreso)
+3. Tratamientos aplicados
+4. Recomendaciones y controles
+5. Generación automática de documento formal
+
+TABLAS BD_FINAL A USAR:
+• epicrisis
+• admision (para cerrar)
+• estado_cuenta (para facturación final)
+
+ENTREGABLES:
+✓ medico/epicrisis.php (formulario)
+✓ medico/generar_alta.php (proceso completo)
+✓ includes/epicrisis_functions.php
+
+FORMULARIO EPICRISIS (RESUMEN INTELIGENTE):
+
+DATOS AUTOMÁTICOS (del sistema):
+• Paciente: Juan Pérez Gómez
+• Fecha ingreso: 10/01/2024
+• Fecha egreso: 15/01/2024
+• Días hospitalización: 5
+• Médico tratante: Dr. Carlos López
+
+SECCIÓN 1: RESUMEN CLÍNICO (textarea grande)
+[Se autocompleta con datos de interrogatorio, exámenes, evoluciones]
+
+SECCIÓN 2: DIAGNÓSTICOS
+• Ingreso: Apendicitis aguda no perforada
+• Egreso: Apendicectomía, postoperatorio satisfactorio
+
+SECCIÓN 3: TRATAMIENTOS APLICADOS (lista automática)
+✓ Interrogatorio y examen físico (10/01)
+✓ Apendicectomía (11/01)
+✓ Analgesia postoperatoria
+✓ Antibioticoterapia 5 días
+✓ Curaciones diarias
+
+SECCIÓN 4: EXÁMENES COMPLEMENTARIOS
+• Laboratorio: Leucocitosis 15,000 (normalizado)
+• Rayos X: Sin hallazgos patológicos
+
+SECCIÓN 5: COMPLICACIONES
+• Ninguna
+
+SECCIÓN 6: RECOMENDACIONES
+• Reposo relativo 7 días
+• Curaciones cada 3 días
+• Control en 7 días
+• Dieta blanda progresiva
+
+SECCIÓN 7: FIRMAS
+• Médico tratante: ___________________
+• Jefe de servicio: ___________________
+
+PROCESO ALTA COMPLETO:
+1. Médico llena epicrisis
+2. Sistema verifica que no hay pendientes médicos
+3. Se genera estado de cuenta final
+4. Se cierra la admisión
+5. Se libera la cama automáticamente
+6. Se notifica a administración para facturación
+
+PRUEBAS:
+✅ Epicrisis genera automáticamente datos de la hospitalización
+✅ Al cerrar epicrisis, se cierra admisión
+✅ Cama se libera automáticamente
+✅ Estado de cuenta se marca como listo para facturar
+✅ Documento PDF generado con formato formal
+```
+
+## **💰 ETAPA 5: FACTURACIÓN Y REPORTES (Semana 6)**
+
+### **MÓDULO 5.1: ESTADO DE CUENTA EN TIEMPO REAL**
+```php
+/* OBJETIVO: Seguimiento financiero de la hospitalización */
+
+REQUISITOS:
+1. Acumulación automática de todos los gastos
+2. Vista en tiempo real para paciente/administración
+3. Desglose por categorías
+4. Aplicación de descuentos por seguros
+5. Control de pagos parciales
+
+TABLAS BD_FINAL A USAR:
+• estado_cuenta
+• cargos_paciente
+• facturas
+• pagos
+
+ENTREGABLES:
+✓ caja/estado_cuenta.php (vista principal)
+✓ caja/agregar_cargo.php (cargos manuales)
+✓ caja/registrar_pago.php
+✓ paciente/mi_cuenta.php (vista paciente)
+✓ includes/facturacion_functions.php
+
+SISTEMA DE CARGOS AUTOMÁTICOS:
+Los cargos se generan automáticamente cuando:
+• Se asigna cama → CARGO por días de internación
+• Se despacha medicamento → CARGO farmacia
+• Se realiza cirugía → CARGO quirófano + honorarios
+• Se solicita examen → CARGO laboratorio/rayos X
+• Médico atiende → CARGO honorarios médicos (configurable)
+
+VISTA ESTADO DE CUENTA:
+┌─────────────────────────────────────────────────┐
+│ PACIENTE: Juan Pérez Gómez                      │
+│ HABITACIÓN: Pabellón A - 101 - Cama 2           │
+│ INSTITUCIÓN: SEGURO PÚBLICO (Cobertura 80%)     │
+├─────────────────────────────────────────────────┤
+│ CONCEPTO                 CANT.   UNIT.   TOTAL  │
+├─────────────────────────────────────────────────┤
+│ INTERNACIÓN 5 días       5       $50     $250   │
+│ APÉNDICECTOMÍA           1       $800    $800   │
+│ MEDICAMENTOS             8 ítems          $120  │
+│ HONORARIOS MÉDICO        5 días  $30     $150   │
+│ LABORATORIOS             3       $25      $75   │
+├─────────────────────────────────────────────────┤
+│ SUBTOTAL                               $1,395   │
+│ DESCUENTO SEGURO (20%)                 -$279    │
+├─────────────────────────────────────────────────┤
+│ TOTAL A PAGAR                          $1,116   │
+│ PAGADO                                -$500     │
+├─────────────────────────────────────────────────┤
+│ SALDO PENDIENTE                         $616    │
+└─────────────────────────────────────────────────┘
+
+[BOTONES]: AGREGAR CARGO | REGISTRAR PAGO | GENERAR FACTURA
+
+PRUEBAS:
+✅ Cada acción médica genera cargo automático
+✅ Descuento de seguro aplica correctamente
+✅ Pagos parciales se registran
+✅ Factura se genera con todos los datos
+✅ Paciente puede ver su estado de cuenta
+```
+
+### **MÓDULO 5.2: SISTEMA DE REPORTES E IMPRESIONES**
+```php
+/* OBJETIVO: Generación profesional de todos los documentos */
+
+REQUISITOS:
+1. Plantillas formales para cada documento
+2. Espacios para firmas reales
+3. Códigos QR para validación
+4. Filtros por fechas, tipos, médicos
+5. Exportación a PDF con buen formato
+
+TABLAS BD_FINAL A USAR:
+• documentos_impresos (auditoría de impresiones)
+• Todas las tablas según reporte
+
+ENTREGABLES:
+✓ reportes/generador.php (central)
+✓ reportes/plantillas/ (todas las plantillas)
+✓ includes/pdf_functions.php (generación PDF)
+✓ includes/report_functions.php
+
+LISTA COMPLETA DE REPORTES IMPRIMIBLES:
+
+1. REGISTRO DE PACIENTE (Admisión)
+2. INTERROGATORIO MÉDICO
+3. EXAMEN DE ESPECIALIDAD
+4. ÓRDEN MÉDICA
+5. KARDEX DE ENFERMERÍA
+6. NOTAS DE ENFERMERÍA
+7. CONSENTIMIENTO INFORMADO
+8. DESCRIPCIÓN DE OPERACIÓN
+9. INFORME POSTOPERATORIO
+10. EPICRISIS (Alta médica)
+11. ESTADO DE CUENTA
+12. FACTURA FINAL
+13. RECETA MÉDICA
+14. COMPROBANTE DE DISPENSACIÓN
+
+CARACTERÍSTICAS COMUNES:
+• Logo del hospital en encabezado
+• Datos completos del paciente
+• Fecha y hora de generación
+• Código único del documento
+• Espacio para firmas y sellos
+• Código QR con URL de validación
+• Pie de página con datos del hospital
+
+
+EJEMPLO PLANTILLA EPICRISIS:
+┌─────────────────────────────────────────────────┐
+│            HOSPITAL REGIONAL ORURO              │
+│            EPICRISIS MÉDICA                     │
+├─────────────────────────────────────────────────┤
+│ Código: EPI-2024-00123      Fecha: 15/01/2024  │
+│ Paciente: JUAN PÉREZ GÓMEZ  CI: 1234567        │
+│ Médico: DR. CARLOS LÓPEZ    Especialidad: Cir. │
+├─────────────────────────────────────────────────┤
+│ 1. RESUMEN DE HOSPITALIZACIÓN                   │
+│    • Ingreso: 10/01/2024 - Apendicitis aguda   │
+│    • Procedimiento: Apendicectomía (11/01)     │
+│    • Evolución: Satisfactoria                   │
+│    • Egreso: 15/01/2024 - Alta médica          │
+│                                                │
+│ 2. DIAGNÓSTICO FINAL                           │
+│    Apendicectomía, postoperatorio normal       │
+│                                                │
+│ 3. RECOMENDACIONES                             │
+│    • Control en 7 días                         │
+│    • Reposo 1 semana                           │
+│    • Dieta blanda progresiva                   │
+├─────────────────────────────────────────────────┤
+│ FIRMA MÉDICO: __________________________       │
+│                                                │
+│ FIRMA JEFE SERVICIO: ___________________       │
+│                                                │
+│ [QR CODE]  https://hospital.oruro.com/val/123  │
+└─────────────────────────────────────────────────┘
+
+FILTROS PARA REPORTES ESTADÍSTICOS:
+• Por fechas (desde-hasta)
+• Por médico
+• Por tipo de paciente (Particular/Empresa/Seguro)
+• Por servicio/unidad
+• Por diagnóstico
+• Por estado (alta, activo, pendiente pago)
+
+PRUEBAS:
+✅ Cada documento se genera en PDF
+✅ QR code lleva a página de validación
+✅ Filtros funcionan correctamente
+✅ Estadísticas se calculan bien
+✅ No se pierde formato al imprimir
+```
+mejora de los reportes solo par complementar  "/* OBJETIVO: Reportes con filtros tipo antiguo sistema + mejoras */
+
+REQUISITOS:
+1. Filtros: Rango de fechas (Desde/Hasta)
+2. Checkbox "Empresa" (para convenios)
+3. Dropdown "Tipo de atención" (igual que en admisión emergencias)
+4. Búsqueda por médico (tabla lateral con Paterno y Nombres)
+5. Botones: "Reporte General" y "Reporte por médico"
+
+TABLAS BD_FINAL A USAR:
+• documentos_impresos (auditoría)
+• Todas según filtros
+
+ENTREGABLES:
+✓ reportes/generador.php (con nuevos filtros)
+✓ reportes/por_medico.php (específico)
+✓ includes/report_filters_functions.php
+
+INTERFAZ REPORTES (3 columnas):
+
+COLUMNA IZQUIERDA: FILTROS
+┌─────────────────────────┐
+│ RANGO DE FECHAS:        │
+│ Desde: [15/01/2024]     │
+│ Hasta: [20/01/2024]     │
+│                         │
+│ ☐ EMPRESA               │
+│   (solo convenios)      │
+│                         │
+│ TIPO DE ATENCIÓN:       │
+│ ▾ EMERGENCIAS           │
+│   • CURACIONES          │
+│   • ESPECIALIDAD        │
+│   • INYECTABLES         │
+│   • NEBULIZACIÓN        │
+│   • OTROS               │
+│                         │
+│ [REPORTE GENERAL]       │
+└─────────────────────────┘
+
+COLUMNA CENTRAL: LISTA MÉDICOS
+┌─────────────────────────┐
+│   BÚSQUEDA POR MÉDICO   │
+│ Paterno: [_________]    │
+│ Nombres: [_________]    │
+│                         │
+│ LISTA DE MÉDICOS:       │
+│ • López, Carlos         │
+│ • Martínez, Ana         │
+│ • Pérez, Juan           │
+│ • Gómez, María          │
+│                         │
+│ [REPORTE POR MÉDICO]    │
+└─────────────────────────┘
+
+COLUMNA DERECHA: PREVISUALIZACIÓN
+┌─────────────────────────┐
+│ REPORTE GENERADO:       │
+│ Período: 15-20/01/2024  │
+│ Tipo: EMERGENCIAS       │
+│ Médico: Todos           │
+│                         │
+│ ESTADÍSTICAS:           │
+│ • Total pacientes: 45   │
+│ • Empresas: 12          │
+│ • Particulares: 33      │
+│ • Ingresos: $2,450.00   │
+│                         │
+│ [EXPORTAR PDF]          │
+│ [EXPORTAR EXCEL]        │
+└─────────────────────────┘
+
+REPORTES DISPONIBLES:
+1. Reporte General (todos los filtros)
+2. Reporte por Médico (específico)
+3. Reporte por Tipo de Atención
+4. Reporte Empresas vs Particulares
+5. Reporte de Ingresos por período
+
+FLUJO REPORTES:
+1. Usuario selecciona filtros (fechas, tipo, empresa)
+2. Si quiere por médico → selecciona de lista
+3. Sistema previsualiza estadísticas
+4. Genera reporte en PDF/Excel
+5. Registra en auditoría de impresiones
+
+PRUEBAS:
+✅ Filtros funcionan correctamente
+✅ Reporte por médico muestra solo sus atenciones
+✅ Checkbox empresa filtra correctamente
+✅ Exportación a PDF/Excel funciona
+✅ Estadísticas calculan correctamente"
+## **📊 ETAPA 6: DASHBOARD Y ANALÍTICA (Semana 7)**
+
+### **MÓDULO 6.1: DASHBOARD POR ROL**
+```php
+/* OBJETIVO: Vista personalizada para cada tipo de usuario */
+
+REQUISITOS:
+1. 7 dashboards diferentes (según rol)
+2. Métricas relevantes para cada función
+3. Gráficos y estadísticas en tiempo real
+4. Alertas y notificaciones prioritarias
+5. Accesos rápidos a funciones comunes
+
+TABLAS BD_FINAL A USAR:
+• estadisticas_diarias (para caching)
+• Todas según necesidad
+
+ENTREGABLES:
+✓ dashboard/recepcion.php
+✓ dashboard/medico.php
+✓ dashboard/enfermeria.php
+✓ dashboard/emergencias.php
+✓ dashboard/farmacia.php
+✓ dashboard/caja.php
+✓ dashboard/admin.php
+✓ includes/dashboard_functions.php
+
+DASHBOARD RECEPCIÓN:
+┌─────────────────┬─────────────────┬─────────────────┬─────────────────┐
+│ PACIENTES HOY   │ CITAS PROGRAM.  │ CAMAS DISPON.   │ EMERG. ACTIVAS  │
+│       45        │       12        │       8/50      │        3        │
+│    📈 +15%      │    📅 4 pend.   │    🛏️ 3 mant.   │    ⚠️ 1 ROJO    │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                        CITAS PRÓXIMAS (HOY)                         │
+├──────┬──────────────┬──────────────┬──────────────┬────────────────┤
+│ Hora │ Paciente     │ Médico       │ Tipo         │ Estado         │
+├──────┼──────────────┼──────────────┼──────────────┼────────────────┤
+│ 08:30│Juan Pérez    │Dr. López     │Consulta      │✅ Confirmada   │
+│ 09:15│María Gómez   │Dra. Martínez │Control       │⏳ Pendiente    │
+│ 10:00│[Sin nombre]  │Dr. Pérez     │Urgencia      │📞 Por llamar   │
+└──────┴──────────────┴──────────────┴──────────────┴────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                     INGRESOS ÚLTIMOS (30 min)                       │
+├──────────────────────────────┬──────────────────────────────────────┤
+│ • Juan Pérez (Emergencia)    │ hace 15 min - ⚠️ TRIAGE NARANJA     │
+│ • Clínica Santa María        │ hace 25 min - 🏥 Internación         │
+│ • María Torres (Particular)  │ hace 28 min - 💊 Farmacia rápida    │
+└──────────────────────────────┴──────────────────────────────────────┘
+
+DASHBOARD MÉDICO:
+• Mis pacientes activos: 8
+• Pendientes de revisión: 3
+• Cirugías programadas: 2
+• Próxima cita: 14:30 - Carlos Rojas
+• Alertas: 1 paciente con signos anormales
+
+DASHBOARD ENFERMERÍA:
+• Pacientes por sala: Pab A: 12, Pab B: 8
+• Medicamentos pendientes: 15
+• Signos vitales por tomar: 7 pacientes
+• Turno actual: Mañana (07:00 - 19:00)
+
+PRUEBAS:
+✅ Cada rol ve su dashboard específico
+✅ Métricas se actualizan en tiempo real
+✅ Gráficos funcionan correctamente
+✅ Alertas muestran información relevante
+✅ Accesos rápidos llevan a funciones correctas
+```
+
+### **MÓDULO 6.2: SEGUIMIENTO COMPLETO DEL PACIENTE**
+```php
+/* OBJETIVO: Vista unificada de toda la historia del paciente */
+
+REQUISITOS:
+1. Línea de tiempo completa de la atención
+2. Resumen de todos los procedimientos
+3. Acceso rápido a cada documento
+4. Estado actual integrado
+5. Recomendaciones futuras
+
+TABLAS BD_FINAL A USAR:
+• seguimiento_paciente (resumen automático)
+• Todas las tablas relacionadas
+
+ENTREGABLES:
+✓ paciente/seguimiento.php (vista principal)
+✓ paciente/historial_completo.php (línea de tiempo)
+✓ includes/seguimiento_functions.php
+
+VISTA SEGUIMIENTO (TODO EN UNO):
+
+ENCABEZADO:
+• Paciente: JUAN PÉREZ GÓMEZ
+• Estado actual: EN TRATAMIENTO (Día 3)
+• Habitación: Pabellón A - 101 - Cama 2
+• Médico responsable: Dr. Carlos López
+
+SECCIÓN 1: LÍNEA DE TIEMPO (TIMELINE)
+○ 10/ENE - 08:30: Ingreso por Emergencia (Triage VERDE)
+○ 10/ENE - 09:15: Interrogatorio médico completo
+○ 10/ENE - 10:30: Examen de especialidad (Cirugía)
+○ 11/ENE - 08:00: Apendicectomía programada
+○ 11/ENE - 14:00: Postoperatorio inmediato
+○ 12/ENE - 08:00: Evolución favorable
+○ 12/ENE - 16:30: Retiro de drenaje
+○ 13/ENE - HOY: Dieta blanda, deambulación
+
+SECCIÓN 2: RESUMEN POR ÁREA
+• DIAGNÓSTICOS: Apendicitis aguda → Apendicectomía
+• TRATAMIENTOS: Cirugía + Antibióticos + Analgesia
+• EXÁMENES: Laboratorio, Rayos X abdominal
+• MEDICAMENTOS: 8 ítems administrados
+• ENFERMERÍA: 15 registros de cuidados
+
+SECCIÓN 3: DOCUMENTOS DISPONIBLES
+📄 Interrogatorio (10/ENE) [VER] [IMPRIMIR]
+📄 Consentimiento quirúrgico (11/ENE) [VER] [IMPRIMIR]
+📄 Descripción de operación (11/ENE) [VER] [IMPRIMIR]
+📄 Notas de enfermería (12/ENE) [VER] [IMPRIMIR]
+📄 Estado de cuenta [VER] [IMPRIMIR]
+
+SECCIÓN 4: PRÓXIMOS PASOS
+• Control postoperatorio en 7 días
+• Retiro de puntos en 10 días
+• Facturación pendiente (80% cubierto por seguro)
+
+PRUEBAS:
+✅ Timeline muestra eventos en orden cronológico
+✅ Cada evento enlaza al documento original
+✅ Resumen se genera automáticamente
+✅ Estado actual es preciso
+✅ Documentos disponibles para ver/imprimir
+```
+
+## **🔐 ETAPA 7: SEGURIDAD Y ADMINISTRACIÓN (Semana 8)**
+
+### **MÓDULO 7.1: ADMINISTRACIÓN COMPLETA**
+```php
+/* OBJETIVO: Control total del sistema por administrador */
+
+REQUISITOS:
+1. CRUD completo de usuarios con roles
+2. Monitoreo de sesiones activas
+3. Control de contraseñas (con "ojito")
+4. Habilitar/deshabilitar usuarios
+5. Auditoría de todos los cambios
+
+TABLAS BD_FINAL A USAR:
+• empleado
+• sesiones_usuario
+• auditoria_cambios
+• rol
+
+ENTREGABLES:
+✓ admin/usuarios.php (gestión completa)
+✓ admin/sesiones.php (monitoreo)
+✓ admin/auditoria.php (historial de cambios)
+✓ admin/backup.php (respaldo de datos)
+✓ includes/admin_functions.php
+
+GESTIÓN DE USUARIOS (ADMIN):
+┌─────────────────────────────────────────────────────────────────────┐
+│                     LISTA DE USUARIOS                               │
+├─────┬──────────────┬──────────────┬────────────┬─────────┬─────────┤
+│ ID  │ Usuario      │ Nombre       │ Rol        │ Estado  │ Acciones│
+├─────┼──────────────┼──────────────┼────────────┼─────────┼─────────┤
+│ 1   │ admin        │ Admin Sistema│ ADMIN      │ ✅ Act. │ ✏️ 🗑️   │
+│ 2   │ mlopez       │ María López  │ ENFERMERÍA │ ✅ Act. │ ✏️ 🗑️   │
+│ 3   │ cperez       │ Carlos Pérez │ MÉDICO     │ ⚠️ Bloq.│ ✏️ 🗑️   │
+│ 4   │ recepcion1   │ Ana Martínez │ RECEPCIÓN  │ ✅ Act. │ ✏️ 🗑️   │
+└─────┴──────────────┴──────────────┴────────────┴─────────┴─────────┘
+
+[BOTÓN NUEVO USUARIO]
+
+FORMULARIO NUEVO USUARIO:
+• Persona: [Buscar en personas o crear nueva]
+• Usuario: [ ] (validar único)
+• Contraseña: [········] [👁️] (ojito para ver)
+• Confirmar: [········]
+• Rol: [Select con 7 opciones]
+• Cargo: [ ]
+• Especialidad: [ ] (solo si es médico)
+• Activo: ☑ Sí
+
+MONITOREO DE SESIONES:
+• Usuario: admin
+• IP: 192.168.1.100
+• Inicio: 15/01/2024 08:15:32
+• Duración: 2h 15min
+• Dispositivo: Chrome/Windows 10
+• [TERMINAR SESIÓN] (forzar cierre)
+
+AUDITORÍA DE CAMBIOS:
+• Tabla: paciente
+• Acción: UPDATE
+• Usuario: mlopez
+• Fecha: 15/01/2024 10:30:15
+• Datos anteriores: {nombre: "Juan", direccion: "Calle 1"}
+• Datos nuevos: {nombre: "Juan", direccion: "Calle 123"}
+
+PRUEBAS:
+✅ No se permiten usuarios duplicados
+✅ Contraseña se muestra con "ojito"
+✅ Sesiones se pueden terminar remotamente
+✅ Auditoría registra todos los cambios
+✅ Backup se genera correctamente
+```
+
+### **MÓDULO 7.2: SISTEMA DE TEMAS Y CONFIGURACIÓN**
+```php
+/* OBJETIVO: Personalización visual completa del sistema */
+
+REQUISITOS:
+1. 4 temas intercambiables
+2. Modo claro/oscuro
+3. Configuración por usuario
+4. Previsualización en tiempo real
+5. Persistencia en base de datos
+
+TABLAS BD_FINAL A USAR:
+• dashboard_config (para preferencias)
+
+ENTREGABLES:
+✓ configuracion/temas.php (selector)
+✓ configuracion/preferencias.php
+✓ includes/theme_functions.php
+
+SELECTOR DE TEMAS:
+┌─────────────────────────────────────────────────────────────────────┐
+│                     SELECCIONAR TEMA                                │
+├─────────────────┬─────────────────┬─────────────────┬───────────────┤
+│  INSTITUCIONAL  │  AZUL PROFES.   │   VERDE SALUD   │ AZUL MÉDICO   │
+│                 │                 │                 │               │
+│  ████████████   │  ████████████   │  ████████████   │ ████████████  │
+│  ████████████   │  ████████████   │  ████████████   │ ████████████  │
+│                 │                 │                 │               │
+│    ● SELECC.    │                 │                 │               │
+└─────────────────┴─────────────────┴─────────────────┴───────────────┘
+
+[ ] Modo oscuro  🌙
+[ ] Recordar mi preferencia
+
+PREVISUALIZACIÓN:
+• Botones primarios: [Botón de ejemplo]
+• Tarjetas: [Tarjeta de ejemplo]
+• Texto: Texto de ejemplo en diferentes pesos
+• Bordes: ─────────
+
+PRUEBAS:
+✅ Cambio de tema aplica instantáneamente
+✅ Modo claro/oscuro funciona correctamente
+✅ Preferencias se guardan por usuario
+✅ Previsualización muestra cambios reales
+✅ Persiste después de cerrar sesión
+```
+
+---
+
+## **📋 CHECKLIST DE IMPLEMENTACIÓN POR SEMANA**
+
+### **SEMANA 1 - FUNDAMENTOS**
+- [ ] Módulo 0.1: Login y autenticación
+- [ ] Módulo 0.2: Configuración hospitalaria
+- [ ] Base de datos: Insertar datos de prueba
+- [ ] Layout responsive base
+
+### **SEMANA 2 - RECEPCIÓN**
+- [ ] Módulo 1.1: Registro pacientes (2 modalidades)
+- [ ] Módulo 1.2: Sistema de citas médicas
+- [ ] Módulo 1.3: Pase a emergencias
+- [ ] Dashboard recepción
+
+### **SEMANA 3 - ATENCIÓN MÉDICA**
+- [ ] Módulo 2.1: Emergencias completo
+- [ ] Módulo 2.2: Admisión e internación
+- [ ] Módulo 2.3: Interrogatorio médico
+- [ ] Dashboard médico
+
+### **SEMANA 4 - TRATAMIENTO**
+- [ ] Módulo 3.1: Órdenes médicas y kardex
+- [ ] Módulo 3.2: Farmacia completa
+- [ ] Módulo 3.3: Notas de enfermería
+- [ ] Dashboard enfermería
+
+### **SEMANA 5 - PROCEDIMIENTOS**
+- [ ] Módulo 4.1: Cirugía y quirófanos
+- [ ] Módulo 4.2: Epicrisis y alta médica
+- [ ] Integración entre módulos
+- [ ] Dashboard especiales
+
+### **SEMANA 6 - FACTURACIÓN**
+- [ ] Módulo 5.1: Estado de cuenta tiempo real
+- [ ] Módulo 5.2: Sistema de reportes e impresiones
+- [ ] PDF generation para todos los documentos
+- [ ] Dashboard caja/administración
+
+### **SEMANA 7 - ANALÍTICA**
+- [ ] Módulo 6.1: Dashboard por rol
+- [ ] Módulo 6.2: Seguimiento completo paciente
+- [ ] Estadísticas y gráficos
+- [ ] Notificaciones y alertas
+
+### **SEMANA 8 - FINALIZACIÓN**
+- [ ] Módulo 7.1: Administración completa
+- [ ] Módulo 7.2: Sistema de temas
+- [ ] Testing completo
+- [ ] Documentación y despliegue
+
+---
+
+## **🧪 ESTRATEGIA DE PRUEBAS POR MÓDULO**
+
+### **PRUEBA 1: FLUJO COMPLETO PACIENTE PARTICULAR**
+```
+1. Recepción: Registro completo paciente
+2. Recepción: Crear cita médica
+3. Médico: Realizar interrogatorio
+4. Médico: Crear órdenes médicas
+5. Enfermería: Administrar medicamentos (kardex)
+6. Enfermería: Registrar notas
+7. Médico: Dar alta con epicrisis
+8. Caja: Generar factura final
+9. Sistema: Imprimir todos los documentos
+```
+
+### **PRUEBA 2: FLUJO EMERGENCIA CON HOSPITALIZACIÓN**
+```
+1. Recepción: Pase rápido a emergencias
+2. Emergencias: Triage y atención inicial
+3. Emergencias: Decisión hospitalización
+4. Sistema: Crear admisión automática
+5. Enfermería: Asignar cama
+6. Médico: Interrogatorio hospitalario
+7. Cirugía: Solicitar quirófano
+8. Cirugía: Realizar procedimiento
+9. Postoperatorio: Seguimiento
+10. Alta: Epicrisis completa
+```
+
+### **PRUEBA 3: SISTEMA DE FACTURACIÓN**
+```
+1. Verificar cargos automáticos por:
+   • Días de internación
+   • Medicamentos
+   • Procedimientos
+   • Honorarios médicos
+2. Aplicar descuentos de seguro
+3. Registrar pagos parciales
+4. Generar factura final
+5. Imprimir todos los comprobantes
+```
+
+---
+
+## **🎯 INSTRUCCIONES FINALES PARA LA IA**
+
+**Sigue ESTE ORDEN exactamente:**
+
+1. **Empezar por ETAPA 0** (Fundamentos) - NO saltar
+2. **Cada módulo debe probarse completamente** antes de continuar
+3. **Usar BD_FINAL exactamente como está** (no modificar estructura)
+4. **Implementar en este orden** (evita dependencias rotas):
+   ```
+   Semana 1 → Semana 2 → Semana 3 → ... → Semana 8
+   ```
+5. **Cada entrega debe incluir:**
+   - Archivos PHP/HTML/CSS/JS completos
+   - Scripts SQL de datos de prueba
+   - Instrucciones de prueba específicas
+   - Capturas de funcionamiento
+
+**Regla de oro:** Si un módulo depende de otro, implementar primero el módulo base.
+no olvidar usar estos estilos "# PROMPT COMPLETO PARA IA: DASHBOARD HOSPITALARIO RESPONSIVE
+
+## OBJETIVO PRINCIPAL
+Desarrollar un sistema de dashboard hospitalario web responsivo con 4 temas intercambiables, modo claro/oscuro y formularios optimizados para espacio. El sistema debe ser single-page application (SPA) con todas las funcionalidades en un solo archivo HTML.
+
+## PALETA DE COLORES POR TEMA (CLARO/OSCURO)
+
+### 1. TEMA "INSTITUCIONAL" (antes Hospital)
+- **Modo Claro**:
+  - Primario: #6A273A (Marrón vino oscuro)
+  - Secundario: #8A374A (Marrón vino medio)
+  - Acento: #A8475A (Marrón vino claro)
+  - Fondo: #F8F9FA (Gris muy claro)
+  - Tarjetas: #FFFFFF (Blanco)
+  - Texto: #2D3748 (Gris oscuro)
+  - Bordes: #E1E5E9 (Gris claro)
+
+- **Modo Oscuro**:
+  - Primario: #A8475A (Marrón vino claro)
+  - Secundario: #8A374A (Marrón vino medio)
+  - Acento: #6A273A (Marrón vino oscuro)
+  - Fondo: #121212 (Negro oscuro)
+  - Tarjetas: #1E1E1E (Gris oscuro)
+  - Texto: #E0E0E0 (Gris claro)
+  - Bordes: #333333 (Gris medio)
+
+- **Degradados**:
+  - Primario: linear-gradient(135deg, #6A273A 0%, #8A374A 100%)
+  - Secundario: linear-gradient(135deg, #8A374A 0%, #A8475A 100%)
+  - Invertir degradados en modo oscuro
+
+### 2. TEMA AZUL PROFESIONAL
+- **Modo Claro**:
+  - Primario: #2C3E50 (Azul oscuro)
+  - Secundario: #3498DB (Azul medio)
+  - Acento: #2980B9 (Azul)
+
+- **Modo Oscuro**:
+  - Primario: #3498DB (Azul medio)
+  - Secundario: #2C3E50 (Azul oscuro)
+
+### 3. TEMA VERDE SALUD
+- **Modo Claro**:
+  - Primario: #1B5E20 (Verde oscuro)
+  - Secundario: #4CAF50 (Verde medio)
+  - Acento: #388E3C (Verde)
+
+- **Modo Oscuro**:
+  - Primario: #4CAF50 (Verde medio)
+  - Secundario: #1B5E20 (Verde oscuro)
+
+### 4. TEMA AZUL MÉDICO
+- **Modo Claro**:
+  - Primario: #1565C0 (Azul marino)
+  - Secundario: #42A5F5 (Azul cielo)
+  - Acento: #1976D2 (Azul real)
+
+- **Modo Oscuro**:
+  - Primario: #42A5F5 (Azul cielo)
+  - Secundario: #1565C0 (Azul marino)
+
+## ESTRUCTURA DE LAYOUT RESPONSIVE
+
+### 1. SISTEMA DE GRID PARA FORMULARIOS
+- **Desktop (>1024px)**: Grid de 2-3 columnas
+  - Campos pequeños (teléfono, edad, género): 3-4 por fila
+  - Campos medianos (nombre, email): 2 por fila
+  - Campos grandes (dirección, notas): 1 por fila (span 2)
+  
+- **Tablet (768px-1024px)**: Grid de 2 columnas
+  - Campos pequeños: 2 por fila
+  - Campos medianos: 1 por fila
+  - Campos grandes: 1 por fila (span 2)
+
+- **Móvil (<768px)**: Grid de 1 columna
+  - Todos los campos: 100% ancho
+  - Form-row se convierte en columna
+
+### 2. OPTIMIZACIÓN DE ESPACIO EN FORMULARIOS
+- **Campos pequeños** (30-40% del ancho en desktop):
+  - Edad, Género, Código Postal, Teléfono
+  - Usar `minmax(120px, 1fr)` en grid
+  
+- **Campos medianos** (45-55% del ancho en desktop):
+  - Nombre, Apellido, Email, Identificación
+  - Usar `minmax(200px, 1fr)` en grid
+  
+- **Campos grandes** (100% del ancho):
+  - Dirección, Notas, Historial Médico
+  - `grid-column: span 2` en desktop
+
+### 3. EJEMPLO DE ESTRUCTURA GRID PARA FORMULARIO PACIENTE
+```css
+.form-grid {
+  display: grid;
+  gap: 1rem;
+  
+  /* Desktop: 3 columnas para optimizar espacio */
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Campos que ocupan espacio completo */
+.full-width {
+  grid-column: span 3;
+}
+
+/* Campos medianos: 2 por fila */
+.medium-field {
+  grid-column: span 1.5;
+}
+
+/* Campos pequeños: 3-4 por fila */
+.small-field {
+  grid-column: span 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .full-width {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .full-width,
+  .medium-field,
+  .small-field {
+    grid-column: span 1;
+  }
+}
+```
+
+## COMPONENTES CRÍTICOS Y SUS ESPECIFICACIONES
+
+### 1. HEADER SUPERIOR
+```
+[Logo Hamburger] [Título Página] | [Sol/Luna] | [Selector Temas] | [Búsqueda] | [Avatar Usuario] | [Salir/Icono]
+```
+- **En móvil**: Solo iconos para tema/modo, búsqueda se expande
+- **Botón "Salir"**: Texto en desktop, icono (fa-sign-out) en móvil
+- **Selector de temas**: Dropdown con mini preview de colores
+
+### 2. MENÚ LATERAL
+- **Fijo en desktop**, drawer en móvil
+- **7 opciones de navegación** + "Cerrar sesión" al final
+- **Indicador visual** de sección activa (borde izquierdo + triángulo)
+- **Transición suave** al abrir/cerrar en móvil
+
+### 3. TARJETAS DE MÉTRICAS
+- **Grid responsivo**: 4 columnas (desktop), 2 (tablet), 1 (móvil)
+- **Altura mínima**: 150px
+- **Hover effect**: Elevación 5px + sombra más pronunciada
+- **Iconos con degradado** del tema activo
+
+### 4. FORMULARIOS (OPTIMIZACIÓN ESPACIAL)
+- **Grouping inteligente**: Campos relacionados en misma fila
+- **Etiquetas claras** con asterisco para requeridos
+- **Placeholders descriptivos**
+- **Espaciado vertical**: 0.75rem entre campos, 1.5rem entre secciones
+- **Botones de acción** alineados a la derecha
+
+### 5. TABLAS DE DATOS
+- **Scroll horizontal** en dispositivos pequeños
+- **Cabecera sticky** en desktop
+- **Badges de estado** con colores del tema
+- **Acciones por fila** (editar/ver) como iconos pequeños
+- **Hover en filas** con cambio de fondo sutil
+
+## COMPORTAMIENTO RESPONSIVE ESPECÍFICO
+
+### BREAKPOINTS:
+- **xs: <576px** (móviles pequeños): Formularios 100%, fuentes reducidas 90%
+- **sm: 576px-768px** (móviles): Grid 1 columna, menú lateral drawer
+- **md: 768px-1024px** (tablets): Grid 2 columnas, tablas con scroll
+- **lg: >1024px** (desktop): Grid 3-4 columnas, layout completo
+
+### REGLAS DE VISIBILIDAD:
+- **Solo desktop**: Triángulo indicador en menú lateral
+- **Solo móvil**: Botón hamburguesa, iconos en lugar de texto
+- **Tablet y desktop**: Búsqueda en header, selector de temas completo
+
+### AJUSTES DE TAMAÑO:
+- **Fuentes**: 
+  - Desktop: 16px base
+  - Tablet: 15px base  
+  - Móvil: 14px base
+- **Padding**:
+  - Desktop: 1.5-2rem
+  - Móvil: 1rem
+- **Iconos**:
+  - Desktop: 1.2-1.5rem
+  - Móvil: 1rem
+
+## INTERACTIVIDAD Y ANIMACIONES
+
+### 1. CAMBIOS DE TEMA/MODO
+- **Transición suave** de 0.3s para colores
+- **Notificación toast** por 3 segundos al cambiar
+- **Actualización en tiempo real** sin recargar
+
+### 2. FORMULARIOS
+- **Validación en tiempo real** con CSS
+- **Focus states** visibles (outline con color del tema)
+- **Efectos hover** en botones y campos
+- **Animación de aparición** al mostrar formulario
+
+### 3. NAVEGACIÓN
+- **Scroll suave** al cambiar secciones
+- **Carga instantánea** de contenido (SPA)
+- **Historial** mantenido (URL hash)
+
+### 4. GRÁFICOS
+- **Animación al cargar** (las barras crecen desde 0)
+- **Hover en datos** muestra tooltip
+- **Actualización en tiempo real** para métricas simuladas
+
+## FLUJO DE USUARIO
+
+### 1. PRIMER ACCESO
+- Cargar tema/modo desde localStorage o usar predeterminado
+- Mostrar dashboard principal
+- Sidebar expandido (desktop) u oculto (móvil)
+
+### 2. CAMBIO DE TEMA
+- Usuario hace clic en selector de temas
+- Dropdown muestra 4 opciones con mini preview
+- Al seleccionar, cambiar variables CSS y guardar preferencia
+- Mostrar notificación flotante
+
+### 3. CAMBIO MODO CLARO/OSCURO
+- Usuario hace clic en botón sol/luna
+- Alternar clase `modo-oscuro` en body
+- Invertir degradados si es necesario
+- Cambiar icono y texto del botón
+- Guardar preferencia
+
+### 4. USO EN MÓVIL
+- Header colapsado (solo iconos importantes)
+- Menú lateral accesible mediante hamburguesa
+- Formularios en columna única
+- Tablas con scroll horizontal
+
+### 5. FORMULARIO DE PACIENTE (EJEMPLO)
+- Botón "Nuevo Paciente" ? mostrar formulario
+- Grid optimizado: 3 campos por fila en desktop (nombre, identificación, edad)
+- Campos relacionados (edad/género) juntos
+- Campos grandes (dirección, historial) ocupan fila completa
+- Validación antes de enviar
+- Notificación de éxito al guardar
+
+## CÓDIGO BASE REQUERIDO
+
+### 1. ESTRUCTURA HTML
+```html
+<div class="app-container">
+  <aside class="sidebar">...</aside>
+  <main class="main-content">
+    <header class="topbar">...</header>
+    <div class="dashboard-content">
+      <section id="dashboard" class="content-section active">...</section>
+      <section id="pacientes" class="content-section">...</section>
+      <!-- más secciones -->
+    </div>
+    <footer class="footer">...</footer>
+  </main>
+</div>
+```
+
+### 2. SISTEMA DE VARIABLES CSS
+```css
+:root {
+  /* Variables base para tema Institucional modo claro */
+  --primario: #6A273A;
+  --secundario: #8A374A;
+  --degradado-primario: linear-gradient(135deg, #6A273A 0%, #8A374A 100%);
+  /* ... más variables */
+}
+
+body.modo-oscuro {
+  /* Variables para modo oscuro */
+  --primario: #A8475A;
+  --secundario: #8A374A;
+  --degradado-primario: linear-gradient(135deg, #8A374A 0%, #6A273A 100%);
+  /* ... más variables invertidas */
+}
+
+/* Clases de tema que sobreescriben variables */
+.tema-azul { --primario: #2C3E50; --secundario: #3498DB; }
+.tema-verde { --primario: #1B5E20; --secundario: #4CAF50; }
+.tema-azul-medico { --primario: #1565C0; --secundario: #42A5F5; }
+
+/* Modo oscuro para cada tema */
+body.modo-oscuro .tema-azul { --primario: #3498DB; --secundario: #2C3E50; }
+/* ... para otros temas */
+```
+
+### 3. JAVASCRIPT ESENCIAL
+- Gestión de cambios de tema/modo
+- Navegación SPA entre secciones
+- Mostrar/ocultar formularios
+- Validación básica de formularios
+- Notificaciones toast
+- Persistencia en localStorage
+
+## NOTAS FINALES PARA LA IA
+
+1. **EXCLUIR TEMAS**: No incluir "Gris Profesional" ni "Púrpura Hospitalario"
+2. **OPTIMIZAR ESPACIO**: Usar grid inteligente para formularios (3-4 campos por fila en desktop)
+3. **DEGRADADOS**: Aplicar en botones, tarjetas métricas, iconos
+4. **RESPONSIVE PRIORITY**: Mobile-first, pero optimizado para desktop
+5. **ACCESIBILIDAD**: Aria-labels, contraste adecuado, navegación por teclado
+6. **PERFORMANCE**: Todo en un archivo, sin dependencias externas excepto Font Awesome y Google Fonts
+7. **EXPERIENCIA**: Transiciones suaves, feedback visual inmediato
+8. **FORMULARIOS INTELIGENTES**: Agrupar campos relacionados, usar ancho adecuado para cada tipo de dato
+
+El resultado debe ser un dashboard hospitalario completamente funcional, visualmente atractivo, que funcione perfectamente en móviles, tablets y desktop, con cambio instantáneo entre 4 temas y modo claro/oscuro, y formularios optimizados para uso eficiente del espacio."
+
+**¿Por dónde quieres que empecemos?** ¿Etapa 0 - Módulo 0.1 (Login y autenticación)?"
